@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <title>Azure OpenAI / Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知 | Japan Cognitive Services Support Blog</title>
+    
+  <link rel="alternate" hreflang="ja" href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/">
+    
+  <link rel="alternate" hreflang="en" href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/">
+    
+  
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/site.webmanifest">
+  <link rel="mask-icon" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" href="/ai-blog/atom.xml" title="Japan Cognitive Services Support Blog" type="application/atom+xml">
+  
+  <link rel="alternate" href="https://japan-ai-support-blogs.github.io/ai-blog/security/atom.xml" title="Azure AI セキュリティ情報" type="application/atom+xml">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="こんにちは、Azure AI サポートチームの望月です。 これまでの記事では、API キー認証をやめる方法と、Azure Policy で設定を守らせる方法を紹介してきました。どちらも「攻撃を防ぐ」ための対策です。 一方で、AI エージェントを使った攻撃では、侵入からデータの持ち出しまでが数時間で進んだ事例も報告されています。対策を始める前にすでに入られていた、という可能性も考えておく必要がありま">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Azure OpenAI &#x2F; Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知">
+<meta property="og:url" content="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/index.html">
+<meta property="og:site_name" content="Japan Cognitive Services Support Blog">
+<meta property="og:description" content="こんにちは、Azure AI サポートチームの望月です。 これまでの記事では、API キー認証をやめる方法と、Azure Policy で設定を守らせる方法を紹介してきました。どちらも「攻撃を防ぐ」ための対策です。 一方で、AI エージェントを使った攻撃では、侵入からデータの持ち出しまでが数時間で進んだ事例も報告されています。対策を始める前にすでに入られていた、という可能性も考えておく必要がありま">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-29T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T16:15:54.710Z">
+<meta property="article:author" content="jpaiblog">
+<meta property="article:tag" content="Azure OpenAI">
+<meta property="article:tag" content="Microsoft Foundry">
+<meta property="article:tag" content="Security">
+<meta property="article:tag" content="Azure AI セキュリティ情報">
+<meta property="article:tag" content="Microsoft Defender for Cloud">
+<meta name="twitter:card" content="summary">
+    
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
+  
+<link rel="stylesheet" href="/ai-blog/style.css">
+
+<link rel="stylesheet" href="/ai-blog/security-assets/security.css">
+
+  <script>
+    function setLoadingBarProgress(num) {
+      document.getElementById('loading-bar').style.width=num+"%";
+    }
+  </script>
+  <meta name="google-site-verification" content="pWQqMJ7gh1mrMlGHKKrGh0r1IqaWrJc1dWnZowSZW-c" />
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body>
+  
+
+  <div id="loading-bar-wrapper">
+  <div id="loading-bar"></div>
+</div>
+
+
+  <script>setLoadingBarProgress(20)</script> 
+  <header class="l_header">
+	<div class='wrapper'>
+		<div class="nav-main container container--flex">
+			<a class="logo flat-box" href='/ai-blog/' >
+				Japan Cognitive Services Support Blog
+			</a>
+			<div class='menu'>
+				<ul class='h-list'>
+					
+						<li>
+							<a class='flat-box nav-home' href='/ai-blog/'>
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-archives' href='/ai-blog/archives'>
+								Archives
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-security' href='https://japan-ai-support-blogs.github.io/ai-blog/security/'>
+								Security Updates
+							</a>
+						</li>
+					
+				</ul>
+				<div class='underline'></div>
+			</div>
+			
+				<div class="m_search">
+					<form name="searchform" class="form u-search-form">
+						<input type="text" class="input u-search-input" placeholder="Search" />
+						<span class="icon icon-search"></span>
+					</form>
+				</div>
+			
+			<ul class='switcher h-list'>
+				
+					<li class='s-search'><a href='javascript:void(0)'><span class="icon icon-search flat-box"></span></a></li>
+				
+				<li class='s-menu'><a href='javascript:void(0)'><span class="icon icon-menu flat-box"></span></a></li>
+			</ul>
+		</div>
+		
+		<div class='nav-sub container container--flex'>
+			<a class="logo" class="flat-box" href='javascript:void(0)'>
+				Word of Forks
+			</a>
+
+			<ul class='switcher h-list'>
+				<li class='s-comment'><a href='javascript:void(0)'><span class="icon icon-chat_bubble_outline flat-box"></span></a></li>
+				<li class='s-top'><a href='javascript:void(0)'><span class="icon icon-arrow_upward flat-box"></span></a></li>
+				<li class='s-toc'><a href='javascript:void(0)'><span class="icon icon-format_list_numbered flat-box"></span></a></li>
+			</ul>
+		</div>
+	</div>
+</header>
+<aside class="menu-phone">
+	<nav>
+		
+			<a href="/ai-blog/" class="nav-home nav">
+				Home
+			</a>
+		
+			<a href="/ai-blog/archives" class="nav-archives nav">
+				Archives
+			</a>
+		
+			<a href="https://japan-ai-support-blogs.github.io/ai-blog/security/" class="nav-security nav">
+				Security Updates
+			</a>
+		
+	</nav>
+</aside>
+<aside id="security-banner" class="security-banner" role="region" aria-label="Azure AI セキュリティ情報" hidden>
+  <div class="security-banner-inner">
+    <div class="security-banner-main">
+      <strong data-security-title></strong>
+      <p class="security-summary" data-security-summary></p>
+    </div>
+    <nav aria-label="セキュリティ情報のリンク">
+      <a data-security-read>最新号を読む →</a>
+      <a href="https://japan-ai-support-blogs.github.io/ai-blog/security/" data-security-index>一覧</a>
+      <a href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/" data-security-language="en" data-security-toggle lang="en" hreflang="en">English</a>
+    </nav>
+    <button type="button" aria-label="閉じる" data-security-close>×</button>
+    <div class="security-guide" data-security-guide hidden></div>
+  </div>
+</aside>
+<script type="application/json" id="security-feed">{
+  "generated": "2026-12-27T16:24:04.145Z",
+  "indexUrl": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
+  "indexUrls": {
+    "ja": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
+    "en": "https://japan-ai-support-blogs.github.io/ai-blog/en/security/"
+  },
+  "labels": {
+    "ja": {
+      "title": "Azure AI セキュリティ情報",
+      "subscribe": "セキュリティ情報を RSS で購読",
+      "intro": "Azure OpenAI・Microsoft Foundry・Azure Machine Learning をお使いの方向けのセキュリティ情報です。",
+      "emergency": "臨時のお知らせ",
+      "latest": "最新号",
+      "guides": "実践ガイド（常設）",
+      "backnumbers": "バックナンバー（過去 3 か月）",
+      "read": "読む →",
+      "readLatest": "最新号を読む →",
+      "readDetails": "詳細を読む →",
+      "list": "一覧",
+      "close": "閉じる",
+      "urgent": "緊急：",
+      "newGuide": "新着ガイド：",
+      "languages": "表示言語",
+      "links": "セキュリティ情報のリンク",
+      "empty": "現在掲載中の定期号はありません。",
+      "reviewed": "最終確認日：",
+      "reviewCycle": "（6 か月ごとに見直し）",
+      "published": "公開日：",
+      "period": "対象期間：",
+      "asOf": "この号の内容は公開日時点の情報です。",
+      "expired": "この号は掲載期間を過ぎています。",
+      "expiredDetail": "内容が古くなっている可能性があります。最新の情報は一覧をご覧ください。",
+      "retention": "掲載から 3 か月（90 日）を過ぎた号は一覧から外しています。最新の情報はこちらをご確認ください：",
+      "msrc": "MSRC のセキュリティ更新プログラム ガイド",
+      "backLink": "バックナンバー一覧へ",
+      "guideLink": "実践ガイド一覧へ"
+    },
+    "en": {
+      "title": "Azure AI Security Updates",
+      "subscribe": "Subscribe to security updates via RSS",
+      "intro": "Security information for users of Azure OpenAI, Microsoft Foundry, and Azure Machine Learning.",
+      "emergency": "Urgent notices",
+      "latest": "Latest issue",
+      "guides": "Practical guides (permanent)",
+      "backnumbers": "Previous issues (past 3 months)",
+      "read": "Read →",
+      "readLatest": "Read latest issue →",
+      "readDetails": "Read details →",
+      "list": "All updates",
+      "close": "Close",
+      "urgent": "Urgent: ",
+      "newGuide": "New guide: ",
+      "languages": "Language",
+      "links": "Security update links",
+      "empty": "There are no current regular issues.",
+      "reviewed": "Last reviewed: ",
+      "reviewCycle": "(review every 6 months)",
+      "published": "Published: ",
+      "period": "Coverage: ",
+      "asOf": "This issue reflects information available at the time of publication.",
+      "expired": "This issue is no longer current.",
+      "expiredDetail": "Its contents may be out of date. Visit the updates page for current information.",
+      "retention": "Issues older than 3 months (90 days) are removed from this list. For the latest information, see:",
+      "msrc": "MSRC Security Update Guide",
+      "backLink": "Previous issues",
+      "guideLink": "Practical guides"
+    }
+  },
+  "items": [
+    {
+      "id": "ai-security-weekly-003-en",
+      "translationKey": "ai-security-weekly-003",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates Issue 3 (December 21–27, 2026)",
+      "summary": "Foundry disclosure vulnerability mitigated, no customer action required / Changes and deadlines for the new year / Azure ML CLI ml extension update required",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/"
+    },
+    {
+      "id": "ai-security-weekly-003",
+      "translationKey": "ai-security-weekly-003",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 3 号（2026 年 12 月 21 日～27 日）",
+      "summary": "Foundry の情報漏えいの脆弱性は対処済み・対応不要／年明けに向けた期限と変更／Azure ML CLI の ml 拡張機能は更新が必要",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/ai-security-weekly-003/"
+    },
+    {
+      "id": "azure-ai-threat-detection-guide-en",
+      "translationKey": "azure-ai-threat-detection-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Checking whether Azure OpenAI / Foundry is under attack — Reviewing logs and detecting threats with Defender for AI Services",
+      "summary": "Review metrics, diagnostic logs, and management operations, then continuously detect threats with Defender for AI Services and Azure Monitor",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-28",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/"
+    },
+    {
+      "id": "azure-ai-threat-detection-guide",
+      "translationKey": "azure-ai-threat-detection-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知",
+      "summary": "メトリック・診断ログ・管理操作を振り返り、Defender for AI Services と Azure Monitor で継続的に検知する",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-28",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/"
+    },
+    {
+      "id": "ai-security-weekly-002-en",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 2 (December 14–20, 2026)",
+      "summary": "AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "ai-security-weekly-002",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）",
+      "summary": "AI エージェントによる攻撃が国内でも確認／エージェントのツール制御と間接プロンプト インジェクション／年末年始前の AI リソース点検",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide-en",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy",
+      "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-21",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く",
+      "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-21",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "ai-security-weekly-001-en",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 1 (December 7–13, 2026)",
+      "summary": "Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "ai-security-weekly-001",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）",
+      "summary": "AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide-en",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities",
+      "summary": "How to disable local authentication and migrate to Microsoft Entra ID and managed identities",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順",
+      "summary": "disableLocalAuth とマネージド ID への移行手順",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/"
+    }
+  ]
+}</script>
+<script defer src="/ai-blog/security-assets/rules.js"></script>
+<script defer src="/ai-blog/security-assets/banner.js"></script>
+
+    <script>setLoadingBarProgress(40);</script>
+  <div class="l_body">
+    <div class='container clearfix'>
+      <div class='l_main'>
+        <article id="post-azure-ai-threat-detection-guide"
+  class="post white-box article-type-post"
+  itemscope itemprop="blogPost">
+	<section class='meta'>
+	<h2 class="title">
+  	<a href="/ai-blog/2026/12/29/azure-ai-threat-detection-guide/">
+    	Azure OpenAI / Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知
+    </a>
+  </h2>
+	<time>
+	  2026-12-29
+	</time>
+	
+	</section>
+	
+
+<nav class="security-languages" aria-label="表示言語">
+  
+    <a href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/" lang="ja" hreflang="ja" data-security-language="ja" aria-current="page">日本語</a>
+  
+    <a href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/" lang="en" hreflang="en" data-security-language="en">English</a>
+  
+</nav>
+
+
+<div class="security-meta">
+  
+  <p>公開日：2026-12-29</p>
+  
+    <p>実践ガイド（常設） / 最終確認日：2026-12-28 （6 か月ごとに見直し）</p>
+  
+</div>
+
+		<section class="toc-wrapper"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E3%81%BE%E3%81%9A%E7%9F%A5%E3%81%A3%E3%81%A6%E3%81%8A%E3%81%8D%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%E5%80%8B%E3%80%85%E3%81%AE%E8%A6%81%E6%B1%82%E3%81%AE%E3%83%AD%E3%82%B0%E3%81%AF%E3%80%81%E8%A8%BA%E6%96%AD%E8%A8%AD%E5%AE%9A%E3%82%92%E3%81%97%E3%81%AA%E3%81%84%E3%81%A8%E4%BF%9D%E5%AD%98%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84"><span class="toc-number">1.</span> <span class="toc-text">まず知っておきたいこと：個々の要求のログは、診断設定をしないと保存されない</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E3%81%84%E3%81%BE%E3%81%99%E3%81%90%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B%EF%BC%9A%E4%B8%8D%E6%AD%A3%E5%88%A9%E7%94%A8%E3%81%AE%E7%97%95%E8%B7%A1%E3%82%92%E6%8E%A2%E3%81%99"><span class="toc-number">2.</span> <span class="toc-text">いますぐ確認する：不正利用の痕跡を探す</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E4%BD%BF%E7%94%A8%E9%87%8F%E3%81%AB%E4%B8%8D%E8%87%AA%E7%84%B6%E3%81%AA%E5%A4%89%E5%8C%96%E3%81%8C%E3%81%AA%E3%81%84%E3%81%8B%EF%BC%88%E3%83%A1%E3%83%88%E3%83%AA%E3%83%83%E3%82%AF%EF%BC%89"><span class="toc-number">2.1</span> <span class="toc-text">使用量に不自然な変化がないか（メトリック）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E5%80%8B%E3%80%85%E3%81%AE%E8%A6%81%E6%B1%82%E3%82%92%E8%AA%BF%E3%81%B9%E3%82%8B%EF%BC%88%E8%A8%BA%E6%96%AD%E3%83%AD%E3%82%B0%EF%BC%89"><span class="toc-number">2.2</span> <span class="toc-text">個々の要求を調べる（診断ログ）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E7%AE%A1%E7%90%86%E6%93%8D%E4%BD%9C%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B%EF%BC%88%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3-%E3%83%AD%E3%82%B0%EF%BC%89"><span class="toc-number">2.3</span> <span class="toc-text">管理操作を確認する（アクティビティ ログ）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E7%97%95%E8%B7%A1%E3%81%8C%E8%A6%8B%E3%81%A4%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%89"><span class="toc-number">2.4</span> <span class="toc-text">痕跡が見つかったら</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E7%B6%99%E7%B6%9A%E7%9A%84%E3%81%AB%E8%A6%8B%E5%BC%B5%E3%82%8B%EF%BC%9ADefender-for-AI-Services"><span class="toc-number">3.</span> <span class="toc-text">継続的に見張る：Defender for AI Services</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E3%81%A9%E3%82%93%E3%81%AA%E8%84%85%E5%A8%81%E3%82%92%E6%A4%9C%E7%9F%A5%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%8B"><span class="toc-number">3.1</span> <span class="toc-text">どんな脅威を検知できるか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%AF%BE%E8%B1%A1%E7%AF%84%E5%9B%B2%E3%81%A8%E6%B3%A8%E6%84%8F%E7%82%B9"><span class="toc-number">3.2</span> <span class="toc-text">対象範囲と注意点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E6%9C%89%E5%8A%B9%E3%81%AB%E3%81%99%E3%82%8B"><span class="toc-number">3.3</span> <span class="toc-text">有効にする</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E7%B6%99%E7%B6%9A%E7%9A%84%E3%81%AB%E8%A6%8B%E5%BC%B5%E3%82%8B%EF%BC%9AAzure-Monitor-%E3%81%AE%E3%82%A2%E3%83%A9%E3%83%BC%E3%83%88"><span class="toc-number">4.</span> <span class="toc-text">継続的に見張る：Azure Monitor のアラート</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88"><span class="toc-number">5.</span> <span class="toc-text">チェックリスト</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%81%BE%E3%81%A8%E3%82%81"><span class="toc-number">6.</span> <span class="toc-text">まとめ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B3%87%E6%96%99"><span class="toc-number">7.</span> <span class="toc-text">参考資料</span></a></li></ol></section>
+	
+	<section class="article typo">
+  	<div class="article-entry" itemprop="articleBody">
+      <p>こんにちは、Azure AI サポートチームの望月です。</p>
+<p>これまでの記事では、<a href="/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/">API キー認証をやめる方法</a>と、<a href="/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/">Azure Policy で設定を守らせる方法</a>を紹介してきました。どちらも「攻撃を防ぐ」ための対策です。</p>
+<p>一方で、AI エージェントを使った攻撃では、侵入からデータの持ち出しまでが数時間で進んだ事例も報告されています。<strong>対策を始める前にすでに入られていた</strong>、という可能性も考えておく必要があります。</p>
+<p>本記事では、Azure OpenAI／Foundry のリソースについて、</p>
+<ol>
+<li><strong>いますぐ確認する</strong>：これまでのログを振り返って、不正利用の痕跡がないか調べる</li>
+<li><strong>継続的に見張る</strong>：Microsoft Defender for Cloud の AI サービス向けの脅威保護（Defender for AI Services）と Azure Monitor のアラートで、異常に早く気付けるようにする</li>
+</ol>
+<p>の 2 段階で、「いま攻撃を受けていないか」を確かめる方法を紹介します。</p>
+<blockquote>
+<p>公開資料は 2026 年 12 月 27 日に照合し、12 月 27～28 日（JST）に隔離した Azure 検証環境で一部を実機確認しました。対象は eastus2 の Azure OpenAI S0、gpt-5-mini（2025-08-07、GlobalStandard）、Entra ID 認証、RequestResponse の AzureDiagnostics への送信です。正常要求、掲載 KQL、呼び出し元・トークン・IP・応答コードの照合、リソース グループのタグ更新の記録とアクティビティ ログ アラートの実発報を確認しました。<strong>通知配達、Defender for AI Services の有料有効化・実検知、Purview、モデル スキャンは未検証です。</strong> 他の地域・モデル・認証方式やすべての管理操作に一般化せず、ご利用の環境で確認してから運用に組み込んでください。<strong>異常やアラートが見つからないことだけで、侵害がないとは判断できません。</strong></p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="1-まず知っておきたいこと：個々の要求のログは、診断設定をしないと保存されない" data-numbered-heading><a href="#1-まず知っておきたいこと：個々の要求のログは、診断設定をしないと保存されない" class="headerlink" title="1. まず知っておきたいこと：個々の要求のログは、診断設定をしないと保存されない"></a><span class="heading-number">1.</span> まず知っておきたいこと：個々の要求のログは、診断設定をしないと保存されない</h2><p>Azure OpenAI／Foundry のログには、大きく次の 3 種類があります。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>内容</th>
+<th>既定で残るか</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>プラットフォーム メトリック</td>
+<td>リクエスト数、トークン数、エラー数など</td>
+<td><strong>自動で収集される</strong></td>
+</tr>
+<tr>
+<td>アクティビティ ログ</td>
+<td>リソースの作成・設定変更などの管理操作（サブスクリプション単位）</td>
+<td><strong>自動で収集される。既定の保持期間は 90 日</strong></td>
+</tr>
+<tr>
+<td>リソース ログ（診断ログ）</td>
+<td>リソースへの個々の要求の記録</td>
+<td><strong>診断設定で送信先を指定しないと保存・照会できない</strong></td>
+</tr>
+</tbody></table>
+<p><strong>診断設定をしていなかった期間の個々の要求は、Azure の診断ログから後でさかのぼって調べることはできません。</strong> 診断設定が未構成の場合は、既存のメトリックやアクティビティ ログを保全しつつ、今後の記録のために設定してください。アプリケーションや API ゲートウェイに別のログがあれば、あわせて調査に使えます。</p>
+<p>Azure portal の Foundry リソースで <strong>監視 → 診断設定 → 診断設定の追加</strong>を開き、必要なログ カテゴリと <strong>Log Analytics ワークスペースへの送信</strong>を選んで保存してください。Learn の手順では Audit Logs、Request and Response Logs、Azure OpenAI Request Usage、AllMetrics が案内されています。必要なカテゴリ、保存期間、閲覧権限、費用をご確認ください。Log Analytics への送信には別途費用がかかり、記録が照会可能になるまで時間がかかる場合があります。</p>
+<p>メトリックの閲覧には Monitoring Reader、診断設定の構成には Monitoring Contributor または同等の権限が必要です。</p>
+<p><strong>管理権限とモデルへの推論権限は別です。</strong> 今回は Owner／User Access Administrator のみでは推論要求が HTTP 401 となり、対象の Azure OpenAI リソースに Cognitive Services OpenAI User を追加して反映を確認した後、HTTP 200 となりました。管理ロールだけで推論できるとは考えず、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/role-based-access-control">Azure OpenAI の RBAC</a>に沿って必要なデータ ロール、対象スコープ、ロールの反映、トークンの対象と期限をご確認ください。マネージド ID など別の呼び出し元も、その ID の権限を確認してください。</p>
+<blockquote>
+<p>診断設定は Azure Policy でまとめて構成することもできます。<a href="/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/">記事 02</a>の「ログ」の章もあわせてご参照ください。</p>
+</blockquote>
+<hr>
+<h2 id="2-いますぐ確認する：不正利用の痕跡を探す" data-numbered-heading><a href="#2-いますぐ確認する：不正利用の痕跡を探す" class="headerlink" title="2. いますぐ確認する：不正利用の痕跡を探す"></a><span class="heading-number">2.</span> いますぐ確認する：不正利用の痕跡を探す</h2><h3 id="2-1-使用量に不自然な変化がないか（メトリック）" data-numbered-heading><a href="#2-1-使用量に不自然な変化がないか（メトリック）" class="headerlink" title="2-1. 使用量に不自然な変化がないか（メトリック）"></a><span class="heading-number">2.1</span> 使用量に不自然な変化がないか（メトリック）</h3><p>メトリックは自動で収集されているため、診断設定をしていなくても確認できます。Azure portal のリソースの「メトリック」で、次の点をご確認ください。</p>
+<ul>
+<li>業務で使っていない夜間・休日に、リクエスト数やトークン数が増えていないか</li>
+<li>普段使っていないモデルのデプロイに、リクエストが来ていないか</li>
+<li>ステータス コードで分割できる要求メトリックで、401／403 が急に増えていないか（認証や権限の問題などの可能性）</li>
+</ul>
+<p>あわせて、Cost Management で AI リソースのコストが急に増えていないかもご確認ください。コストの反映には遅延があるため、リアルタイムの検知手段としてだけ頼らないでください。使用量の変化は、通常の業務や設定変更でも起こり得ます。</p>
+<h3 id="2-2-個々の要求を調べる（診断ログ）" data-numbered-heading><a href="#2-2-個々の要求を調べる（診断ログ）" class="headerlink" title="2-2. 個々の要求を調べる（診断ログ）"></a><span class="heading-number">2.2</span> 個々の要求を調べる（診断ログ）</h3><p>診断ログを Log Analytics に送っている場合は、要求の結果や、記録されている呼び出し元の情報を調べられます。以下は Learn の「Inspect per-request token usage」に掲載されているクエリです。<code>&lt;your-foundry-resource-id&gt;</code> を対象の Foundry リソース ID に置き換え、時間範囲をご調整ください。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">AzureDiagnostics</span><br><span class="line">| where TimeGenerated &gt; ago(24h)</span><br><span class="line">| where _ResourceId =~ &quot;&lt;your-foundry-resource-id&gt;&quot;</span><br><span class="line">| where Category == &quot;RequestResponse&quot;</span><br><span class="line">| extend P = parse_json(properties_s)</span><br><span class="line">| project</span><br><span class="line">    TimeGenerated,</span><br><span class="line">    CorrelationId,</span><br><span class="line">    CallerObjectId = tostring(P.callerObjectId),</span><br><span class="line">    ModelName = tostring(P.modelName),</span><br><span class="line">    ModelDeploymentName = tostring(P.modelDeploymentName),</span><br><span class="line">    PromptTokens = tolong(P.promptTokens),</span><br><span class="line">    CompletionTokens = tolong(P.completionTokens)</span><br><span class="line">| order by TimeGenerated desc</span><br><span class="line">| take 100</span><br></pre></td></tr></table></figure>
+
+<p>このクエリは直近 24 時間の診断レコードを新しい順に最大 100 行表示する、調査の入り口です。全期間の集計や侵害の有無を判定するクエリではありません。各行は診断レコードであり、必ずしも一意のリクエストとは限りません。今回の検証ではリソース ID だけを置き換えて実行し、正常要求に対応する 1 行を取得しました。CorrelationId、呼び出し元、モデル・デプロイ、入力・出力トークンが要求と一致することを確認しました。</p>
+<p>ただし、初回は <code>properties_s</code> が未解決の <code>SEM0100</code> エラーとなり、その後のスキーマ確認で列が現れ、同じクエリで成功しました。取り込み・スキーマの準備状況が関係した可能性はありますが、原因は確定していません。<strong>結果が空の場合だけでなく、必要な列が未解決の場合も</strong>、診断設定、カテゴリ、時間範囲、取り込み状況と実際のテーブル・列をご確認ください。エラーや空結果を、要求がない・安全であるという意味に読み替えないでください。</p>
+<p>送信元 IP と応答コードを見る場合は、上のクエリの <code>project</code> 部分に次の列を追加する例が使えます（追加後のクエリ全体は実機未検証です）。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">CallerIPAddress,</span><br><span class="line">ResultSignature,</span><br></pre></td></tr></table></figure>
+
+<p>今回の同じ診断レコードでは <code>CallerIPAddress</code> に IP が記録され、<code>ResultSignature</code> は <code>200</code> でした。一方、<code>clientIP_s</code> や <code>httpStatusCode_d</code> など別の候補列は空または null でした。列が存在しても値が入るとは限らないため、ご利用の記録内容を確認してください。IP や呼び出し元 ID はアクセス制限・マスキングなど社内の取り扱いルールに従い、公開資料に生の値を載せないでください。</p>
+<p>Microsoft Entra ID で認証している対応要求であれば、Request and Response Logs に、<strong>呼び出し元のユーザー・マネージド ID・サービス プリンシパルの Entra オブジェクト ID（callerObjectId）</strong>が記録されます。ただし、認証方法や要求の経路によっては記録されない場合もあります。</p>
+<p>そのうえで、記録されている呼び出し元 ID や送信元 IP の列を確認し、見覚えのない送信元や、普段と異なる利用がないか調べてください。キー認証では呼び出し元を区別しにくいため、この点でも<a href="/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/">キー認証からの移行</a>をおすすめします。</p>
+<h3 id="2-3-管理操作を確認する（アクティビティ-ログ）" data-numbered-heading><a href="#2-3-管理操作を確認する（アクティビティ-ログ）" class="headerlink" title="2-3. 管理操作を確認する（アクティビティ ログ）"></a><span class="heading-number">2.3</span> 管理操作を確認する（アクティビティ ログ）</h3><p>アクティビティ ログで、次のような管理操作に心当たりのないものがないかご確認ください。</p>
+<ul>
+<li><strong>ロールの割り当ての追加</strong>（AI リソースやリソース グループに対して）</li>
+<li><strong>モデルのデプロイの追加・変更</strong>、ネットワーク設定（パブリック アクセス）の変更</li>
+<li><strong>診断設定の削除</strong>（調査に必要な記録が途切れる可能性）</li>
+<li>キーの再生成など、ご利用の環境で記録されることを確認した管理アクション</li>
+</ul>
+<p>アクティビティ ログは、すべてのアクセスや認証を記録する監査ログではありません。通常、読み取り操作は記録されず、<strong>キーの取得履歴を必ず追えるとは限りません。</strong> また、操作が開始される前に Resource Manager が認証・認可で拒否した要求は記録されません。個別の操作の記録とアラート条件は、検証環境で確認してください。</p>
+<h3 id="2-4-痕跡が見つかったら" data-numbered-heading><a href="#2-4-痕跡が見つかったら" class="headerlink" title="2-4. 痕跡が見つかったら"></a><span class="heading-number">2.4</span> 痕跡が見つかったら</h3><p>不正利用の可能性がある場合は、セキュリティ担当部署に報告し、ログの保全と被害拡大の防止を並行して進めてください。</p>
+<ul>
+<li>調査に必要なログ、アラート、設定情報を保全する。収集する情報の取り扱いにも注意する</li>
+<li>キー認証を使っている場合は、アプリへの影響を確認しつつキーを再生成・入れ替える。可能であれば<a href="/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/">キー認証を無効にしてマネージド ID に移行</a>する</li>
+<li>不審なロールの割り当てやサービス プリンシパルの資格情報を削除・更新し、必要に応じてアクセスを制限する</li>
+<li>証拠を保全してから設定を元に戻す</li>
+<li>不審な Foundry リソースを削除した場合も、<strong>調査が終わるまで purge（完全削除）しない</strong>。公式手順の対象リソースは削除後 48 時間以内なら前提条件を満たせば復元できますが、purge したリソースは復元できません</li>
+</ul>
+<blockquote>
+<p>削除済みリソースにプロビジョニングされたデプロイが残っていると、purge するまで課金が続く場合があります。証拠保全と復元の必要性を優先しつつ、担当部署と費用・封じ込めの対応を調整してください。purge を単なる停止手段として使わないでください。</p>
+</blockquote>
+<hr>
+<h2 id="3-継続的に見張る：Defender-for-AI-Services" data-numbered-heading><a href="#3-継続的に見張る：Defender-for-AI-Services" class="headerlink" title="3. 継続的に見張る：Defender for AI Services"></a><span class="heading-number">3.</span> 継続的に見張る：Defender for AI Services</h2><h3 id="3-1-どんな脅威を検知できるか" data-numbered-heading><a href="#3-1-どんな脅威を検知できるか" class="headerlink" title="3-1. どんな脅威を検知できるか"></a><span class="heading-number">3.1</span> どんな脅威を検知できるか</h3><p>Microsoft Defender for Cloud の AI サービス向けの脅威保護（Defender for AI Services）は、Azure AI Content Safety の Prompt Shields と Microsoft の脅威インテリジェンスを使って、データ漏えい、データ ポイズニング、ジェイルブレイク、資格情報の窃取などの脅威をアラートで通知します（GA）。</p>
+<p>Learn の「Alerts for AI services」に掲載されているアラートには、たとえば次のようなものがあります。実際に届くアラートは、保護対象と設定によって異なります。</p>
+<table>
+<thead>
+<tr>
+<th>観点</th>
+<th>アラートの例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不審な送信元</td>
+<td>Tor の IP アドレスからのアクセス、脅威インテリジェンスで危険度が高いと判断された IP からのアクセス、不審なユーザー エージェント</td>
+</tr>
+<tr>
+<td>普段と違う使われ方</td>
+<td>アクセス パターンの異常（ユーザー エージェント、IP の範囲、認証方式などの変化）、同じ要求の大量送信や通常と大きく異なる量の要求（ウォレット攻撃の疑い）</td>
+</tr>
+<tr>
+<td>権限の悪用</td>
+<td>サービス プリンシパルによる、リスクの高い操作の不審な呼び出し</td>
+</tr>
+<tr>
+<td>プロンプトへの攻撃</td>
+<td>Prompt Shields で検出・ブロックされたジェイルブレイクの試行、ASCII スマグリング（見えない文字で指示を埋め込む攻撃）、システム指示を聞き出そうとする偵察（プレビュー）</td>
+</tr>
+<tr>
+<td>情報の漏えい・悪用</td>
+<td>モデルの応答に資格情報が含まれていた、フィッシング URL がやり取りされた、ツールの不審な呼び出し</td>
+</tr>
+<tr>
+<td>モデル（プレビュー）</td>
+<td>アップロードされたモデルからマルウェアを検出（モデル スキャンの機能）</td>
+</tr>
+</tbody></table>
+<p>「アクセス パターンの異常」や「不審な送信元」のアラートは、<strong>盗まれたキーで AI リソースが使われている</strong>ことに気付く手がかりになります。ただし、アラートは不正利用の確定ではありません。正当な利用の変更でも発報する場合があります。</p>
+<h3 id="3-2-対象範囲と注意点" data-numbered-heading><a href="#3-2-対象範囲と注意点" class="headerlink" title="3-2. 対象範囲と注意点"></a><span class="heading-number">3.2</span> 対象範囲と注意点</h3><ul>
+<li>脅威検知の対象は <strong>Azure OpenAI と Azure AI Model Inference の対応モデル</strong>です。Foundry のすべてのサービスが対象になるわけではありません。Speech などの Foundry Tools や Azure Machine Learning のオンライン エンドポイントにも同じ検知が効くと考えないでください</li>
+<li>スキャンされるのは<strong>テキストのトークンのみ</strong>で、画像や音声は対象外です</li>
+<li>Azure Machine Learning の<strong>モデル スキャンは、推論要求の脅威検知とは別の機能</strong>です</li>
+<li>30 日間の無料試用（スキャンするトークンは 750 億まで）があり、上限に達した場合はその時点から課金されます。料金は <a target="_blank" rel="noopener" href="https://azure.microsoft.com/pricing/details/defender-for-cloud/">Defender for Cloud の料金ページ</a>でご確認ください</li>
+<li>有効化の手順ページでは Owner または Contributor、概要ページではサブスクリプションの Owner または必要なデータ アクションを持つロールが案内されています。<strong>両ページの権限表記に差があるため、有効化権限はご利用の環境で確認してください</strong></li>
+</ul>
+<h3 id="3-3-有効にする" data-numbered-heading><a href="#3-3-有効にする" class="headerlink" title="3-3. 有効にする"></a><span class="heading-number">3.3</span> 有効にする</h3><ol>
+<li>Azure portal で <strong>Microsoft Defender for Cloud</strong> を開いてください。</li>
+<li><strong>環境設定</strong>を選び、対象のサブスクリプションを選択してください。</li>
+<li><strong>Defender プラン</strong>で <strong>AI サービス</strong>を <strong>オン</strong>にしてください。</li>
+</ol>
+<p>AI サービスの <strong>設定</strong>では、次の機能を個別に有効にできます。</p>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不審なプロンプトの証拠（user prompt evidence）</td>
+<td>アラートに、不審なプロンプトやモデルの応答の該当部分を表示する（機密データは自動でマスク）。オフでも検知は行われるが、アラートではプロンプトの内容が隠される</td>
+</tr>
+<tr>
+<td>AI 操作のデータ セキュリティ</td>
+<td>Microsoft Purview でプロンプトと応答を分析する。<strong>Purview のライセンスが別途必要</strong>。従来の構成方法は廃止予定のため、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-compliance-security">最新の構成手順</a>を確認する</td>
+</tr>
+<tr>
+<td>AI モデルのセキュリティ</td>
+<td>Azure Machine Learning のワークスペース・レジストリなどのモデルを、マルウェアや安全でない演算子、露出した秘密情報などについてスキャンする</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>「不審なプロンプトの証拠」は調査に役立ちますが、プロンプトと応答はお客様のデータです。自動マスクだけに頼らず、社内の取り扱いルールに沿って有効にするかを決めてください。Purview には認証方式やユーザー コンテキストなどの制約があり、Foundry エージェントのデータ・コンテキストとの統合は現在非対応とされています。</p>
+</blockquote>
+<p>アラートは Defender XDR ポータルにも集約され、ほかのアラートとあわせて攻撃の全体像を調べられます。また、<strong>Foundry ポータルでも、プロジェクトの「Risks + alerts」から Defender for Cloud のアラートと推奨事項を確認できます。</strong> 開発チームが普段使う画面でも気付けるようにすることをおすすめします。</p>
+<p>※ Microsoft Defender for Cloud そのものの設定や動作について詳しい確認が必要な場合は、本ブログを執筆している Azure AI サポートチームの担当範囲外となるため、Azure の技術サポートへ別途お問い合わせください。</p>
+<hr>
+<h2 id="4-継続的に見張る：Azure-Monitor-のアラート" data-numbered-heading><a href="#4-継続的に見張る：Azure-Monitor-のアラート" class="headerlink" title="4. 継続的に見張る：Azure Monitor のアラート"></a><span class="heading-number">4.</span> 継続的に見張る：Azure Monitor のアラート</h2><p>Defender for AI Services の対象外のサービスや、自社の使い方に合わせた監視は、Azure Monitor のアラートで補います。メトリック・ログ・アクティビティ ログから、目的に合う信号を選んでください。今回実機確認したのは、専用リソース グループのタグ更新によるアクティビティ ログ アラートだけです。以下の他の条件や通知配達は未検証のため、ご利用の条件で発報・通知のテストを行ってから運用に組み込んでください。</p>
+<table>
+<thead>
+<tr>
+<th>アラートの種類</th>
+<th>設定例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>メトリック アラート</td>
+<td>トークン数やリクエスト数が普段より大きく増えたとき、対応メトリックで 401／403 が急増したとき。対応するメトリックでは動的しきい値も検討する</td>
+</tr>
+<tr>
+<td>アクティビティ ログ アラート</td>
+<td>ロールの割り当て、診断設定の削除など、記録されることを確認した管理操作が行われたとき</td>
+</tr>
+<tr>
+<td>ログ アラート</td>
+<td>診断ログで、許可していない送信元からの要求があったとき（送信元の列と記録状況を確認してから設定）</td>
+</tr>
+</tbody></table>
+<p>検証では、専用リソース グループをスコープに、Administrative、<code>Microsoft.Resources/subscriptions/resourcegroups/write</code>、Succeeded を条件として、タグ更新のイベントと対応するアラート インスタンスの <code>Fired</code> を確認しました。個別の <code>resourceId</code> 条件は作成時にサービスが拒否したため、最終ルールではスコープによる対象制限を維持し、その条件は使用していません。実際に受け付けられる条件と対象範囲をご確認ください。外部送信を避けるため Action Group の参照は外し、終了後はルールを無効化しました。<strong>実発報の確認は、通知の配達確認ではありません。</strong> 発報、Action Group のテスト、実際の受信先での受信を、それぞれ分けて確認してください。</p>
+<p>あわせて、Cost Management の<strong>予算アラート</strong>もご検討ください。コスト データの反映には遅延があり、予算アラートは利用を自動で止める仕組みではありません。</p>
+<blockquote>
+<p>アラートは「届いたら誰が何をするか」が決まっていて初めて役に立ちます。通知先と、通知を受けたときの初動（証拠保全、資格情報の入れ替え、アクセス制限など）を事前に決めてください。</p>
+</blockquote>
+<p>※ Azure Monitor そのものの設定や動作について詳しい確認が必要な場合は、Azure AI サポートチームの担当範囲外となるため、Azure の技術サポートへ別途お問い合わせください。</p>
+<hr>
+<h2 id="5-チェックリスト" data-numbered-heading><a href="#5-チェックリスト" class="headerlink" title="5. チェックリスト"></a><span class="heading-number">5.</span> チェックリスト</h2><p><strong>いますぐ</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> AI リソースの診断設定を作成し、必要なログを Log Analytics に送っている</li>
+<li><input disabled="" type="checkbox"> 直近のメトリックとコストに、不自然な増加がないか確認した</li>
+<li><input disabled="" type="checkbox"> アクティビティ ログに、心当たりのないロールの割り当てや設定変更がないか確認した</li>
+<li><input disabled="" type="checkbox"> 診断ログに、記録されている呼び出し元と見覚えのない送信元がないか確認した</li>
+<li><input disabled="" type="checkbox"> ログの未収集期間や、読み取り操作など調査できない範囲を把握した</li>
+</ul>
+<p><strong>継続的に</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Defender for Cloud で AI サービスのプランを有効にした（対象サービス・権限・料金を確認済み）</li>
+<li><input disabled="" type="checkbox"> 「不審なプロンプトの証拠」を有効にするかを、社内のルールに沿って決めた</li>
+<li><input disabled="" type="checkbox"> 使用量・管理操作・コストのアラートを設定し、条件に対応する実発報を確認した</li>
+<li><input disabled="" type="checkbox"> Action Group のテストと、実際の受信先での通知受信を別々に確認した</li>
+<li><input disabled="" type="checkbox"> アラートの通知先と、通知を受けたときの初動を決めた</li>
+</ul>
+<hr>
+<h2 id="まとめ" data-numbered-heading><a href="#まとめ" class="headerlink" title="まとめ"></a><span class="heading-number">6.</span> まとめ</h2><ul>
+<li>「防ぐ」だけでなく、<strong>「入られていないか確かめる」仕組み</strong>も必要です</li>
+<li>個々の要求の診断ログは、<strong>診断設定で送信先を指定するまで保存されません</strong></li>
+<li>いますぐできる確認は、<strong>メトリック・コスト・アクティビティ ログ・診断ログ</strong>の振り返りです</li>
+<li>継続的な監視には、<strong>Defender for AI Services</strong>と <strong>Azure Monitor のアラート</strong>を組み合わせてください</li>
+<li><strong>ログやアラートがないことだけで安全とは判断できません。</strong> 調査の限界を把握し、不正利用が疑われる場合は担当部署と証拠保全・封じ込めを進めてください</li>
+</ul>
+<p>同日公開の「<a href="/ai-blog/2026/12/29/ai-security-weekly-003/">Azure AI セキュリティ情報 第 3 号</a>」もあわせてご参照ください。</p>
+<hr>
+<h2 id="参考資料" data-numbered-heading><a href="#参考資料" class="headerlink" title="参考資料"></a><span class="heading-number">7.</span> 参考資料</h2><ul>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection">AI threat protection in Microsoft Defender for Cloud</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-onboarding">Enable threat protection for AI services</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-ai-workloads">Alerts for AI services</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/diagnostic-logging">Enable diagnostic logging for Microsoft Foundry</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models">Monitor model deployments in Microsoft Foundry Models</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log">Activity log in Azure Monitor</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/role-based-access-control">Azure OpenAI RBAC</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview">Responsible AI for Microsoft Foundry</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/recover-purge-resources">Recover or purge deleted Microsoft Foundry resources</a></li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/security/fundamentals/ai-security-best-practices">Azure AI セキュリティのベスト プラクティス</a></li>
+<li>Microsoft Azure: <a target="_blank" rel="noopener" href="https://azure.microsoft.com/pricing/details/defender-for-cloud/">Defender for Cloud の料金</a></li>
+<li>JPCERT&#x2F;CC Eyes: <a target="_blank" rel="noopener" href="https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html">AIエージェントを用いた.NET Frameworkの脆弱性（CVE-2026-142748）の悪用事例</a>（2026-12-14）</li>
+</ul>
+<p>本記事の公開資料は 2026 年 12 月 27 日に確認しました。最新の情報は Microsoft Learn などの公式情報でご確認ください。</p>
+
+  	</div>
+	  
+	  <div class="article-tags tags">
+      
+        <a href="/ai-blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/ai-blog/tags/Security/">Security</a>
+      
+        <a href="/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
+      
+        <a href="/ai-blog/tags/Microsoft-Defender-for-Cloud/">Microsoft Defender for Cloud</a>
+      
+	  </div>
+    
+		
+	<nav class="security-series-links" aria-label="一覧"><a href="https://japan-ai-support-blogs.github.io/ai-blog/security/#backnumbers">バックナンバー一覧へ</a><a href="https://japan-ai-support-blogs.github.io/ai-blog/security/#guides">実践ガイド一覧へ</a></nav>
+	</section>
+	
+</article>
+<script>
+	window.subData = {
+		title: 'Azure OpenAI / Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知',
+		tools: true
+	}
+</script>
+
+      </div>
+      <aside class='l_side'>
+        
+  <section class='m_widget about'>
+<img class='avatar waves-image' src="https://japan-ai-support-blogs.github.io/ai-blog/favicon/mstile-150x150.png" alt="">
+
+<div class='header'>jpaiblog</div>
+
+<div class='content'>
+<div class='desc'>
+    このサイトはマイクロソフトの Azure Cognitive Services サポート チームによって運営されております。</br></br>
+    Powered by: Azure AI サポート チーム (中神、ジェシー、工藤)</br></br>
+    Web master: 望月
+</div>
+</div>
+</section>
+
+  <section class='m_widget links'>
+<div class='header'>Links</div>
+<div class='content'>
+    <ul class="entry">
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/ai-blog/">
+            <div class='name'>Japan Cognitive Service Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/iot-blog/">
+            <div class='name'>Japan IoT Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/ml-blog/">
+            <div class='name'>Japan Machine Learning Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/wdk-blog/">
+            <div class='name'>Japan WDK Support Blog</div>
+        </a></li>
+    
+    </ul>
+</div>
+</section>
+
+  <section class='m_widget categories'>
+<div class='header'>Categories</div>
+<div class='content'>
+    
+    <ul class="entry">
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Azure-OpenAI/"><div class='name'>Azure OpenAI</div><div class='badget'>12</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Cognitive-Services/Bing-Search-API/"><div class='name'>Bing Search API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Cognitive-Services/"><div class='name'>Cognitive Services</div><div class='badget'>13</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Face-API/"><div class='name'>Face API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Azure-OpenAI/Microsoft-Foundry/"><div class='name'>Microsoft Foundry</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/QNA-Maker/"><div class='name'>QNA Maker</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Speech-Service/"><div class='name'>Speech Service</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Speech-Services/"><div class='name'>Speech Services</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Translator-Text-API/"><div class='name'>Translator Text API</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3/"><div class='name'>セキュリティ</div><div class='badget'>1</div></a></li>
+    
+    </ul>
+    
+</div>
+</section>
+
+  
+<div class="m_widget tagcloud">
+    <div class="header">Tags</div>
+    <div class='content'>
+        <a href="/ai-blog/tags/AADSTS650051/" style="font-size: 14px; color: #808080">AADSTS650051</a> <a href="/ai-blog/tags/API/" style="font-size: 14px; color: #808080">API</a> <a href="/ai-blog/tags/Azure/" style="font-size: 14px; color: #808080">Azure</a> <a href="/ai-blog/tags/Azure-AI-Security-Updates/" style="font-size: 14.86px; color: #6e6e6e">Azure AI Security Updates</a> <a href="/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/" style="font-size: 17.43px; color: #373737">Azure AI セキュリティ情報</a> <a href="/ai-blog/tags/Azure-Machine-Learning/" style="font-size: 15.71px; color: #5b5b5b">Azure Machine Learning</a> <a href="/ai-blog/tags/Azure-OpenAI/" style="font-size: 20px; color: #000">Azure OpenAI</a> <a href="/ai-blog/tags/Azure-Policy/" style="font-size: 14.86px; color: #6e6e6e">Azure Policy</a> <a href="/ai-blog/tags/Bing-Search-API/" style="font-size: 14px; color: #808080">Bing Search API</a> <a href="/ai-blog/tags/Cognitive-Services/" style="font-size: 14px; color: #808080">Cognitive Services</a> <a href="/ai-blog/tags/Custom-Translator/" style="font-size: 14.86px; color: #6e6e6e">Custom Translator</a> <a href="/ai-blog/tags/Custom-Vision/" style="font-size: 16.57px; color: #494949">Custom Vision</a> <a href="/ai-blog/tags/Excel-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB/" style="font-size: 14px; color: #808080">Excel ファイル</a> <a href="/ai-blog/tags/Face-API-Recognition-Identify/" style="font-size: 14px; color: #808080">Face API Recognition Identify</a> <a href="/ai-blog/tags/Foundry-Agent-Service/" style="font-size: 14.86px; color: #6e6e6e">Foundry Agent Service</a> <a href="/ai-blog/tags/LUIS/" style="font-size: 14px; color: #808080">LUIS</a> <a href="/ai-blog/tags/Microsoft-Agent-Framework/" style="font-size: 14px; color: #808080">Microsoft Agent Framework</a> <a href="/ai-blog/tags/Microsoft-Defender-for-Cloud/" style="font-size: 14.86px; color: #6e6e6e">Microsoft Defender for Cloud</a> <a href="/ai-blog/tags/Microsoft-Entra-ID/" style="font-size: 14.86px; color: #6e6e6e">Microsoft Entra ID</a> <a href="/ai-blog/tags/Microsoft-Foundry/" style="font-size: 19.14px; color: #121212">Microsoft Foundry</a> <a href="/ai-blog/tags/QnA-Maker/" style="font-size: 14px; color: #808080">QnA Maker</a> <a href="/ai-blog/tags/QnA-%E3%83%9A%E3%82%A2%E3%81%AE%E8%BF%BD%E5%8A%A0/" style="font-size: 14px; color: #808080">QnA ペアの追加</a> <a href="/ai-blog/tags/Security/" style="font-size: 18.29px; color: #252525">Security</a> <a href="/ai-blog/tags/Speech/" style="font-size: 14px; color: #808080">Speech</a> <a href="/ai-blog/tags/Speech-SDK/" style="font-size: 14.86px; color: #6e6e6e">Speech SDK</a> <a href="/ai-blog/tags/Speech-Service/" style="font-size: 14px; color: #808080">Speech Service</a> <a href="/ai-blog/tags/Speech-Services/" style="font-size: 15.71px; color: #5b5b5b">Speech Services</a> <a href="/ai-blog/tags/Synthesis/" style="font-size: 14px; color: #808080">Synthesis</a> <a href="/ai-blog/tags/Text-to-Speech/" style="font-size: 14px; color: #808080">Text-to-Speech</a> <a href="/ai-blog/tags/Translator-Text-API/" style="font-size: 14.86px; color: #6e6e6e">Translator Text API</a> <a href="/ai-blog/tags/Virtual-Network/" style="font-size: 14px; color: #808080">Virtual Network</a> <a href="/ai-blog/tags/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/" style="font-size: 14.86px; color: #6e6e6e">はじめに</a> <a href="/ai-blog/tags/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF/" style="font-size: 14px; color: #808080">ネットワーク</a> <a href="/ai-blog/tags/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88-%E3%83%95%E3%83%AD%E3%83%BC/" style="font-size: 14px; color: #808080">プロンプト フロー</a> <a href="/ai-blog/tags/%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/" style="font-size: 14px; color: #808080">管理サービス</a> <a href="/ai-blog/tags/%E9%81%8E%E5%8E%BB%E3%83%96%E3%83%AD%E3%82%B0/" style="font-size: 14px; color: #808080">過去ブログ</a>
+    </div>
+</div>
+
+
+
+      </aside>
+      <script>setLoadingBarProgress(60);</script>
+    </div>
+  </div>
+  <footer id="footer" class="clearfix">
+
+	<div class="social-wrapper">
+  	
+      
+        <a href="https://github.com/damochiz" class="social github"
+          target="_blank" rel="external">
+          <span class="icon icon-github"></span>
+        </a>
+      
+        <a href="/ai-blog/atom.xml" class="social rss"
+          target="_blank" rel="external">
+          <span class="icon icon-rss"></span>
+        </a>
+      
+    
+  </div>
+  
+  <div>Theme <a target="_blank" rel="noopener" href='https://github.com/stkevintan/hexo-theme-material-flow' class="codename">MaterialFlow</a>.</div>
+  
+</footer>
+
+
+  <script>setLoadingBarProgress(80);</script>
+  
+
+
+<script src="/ai-blog/js/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.js" integrity="sha384-XbLjzrg2VXJ9e4DTElYj8v75vQtVcSO3C7P9cYnD4HSDQ65tOR6CGDNnkaLKaK44" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/3.3.2/scrollreveal.min.js" integrity="sha384-2V3lU9nRprCnbWaJj3LPxSPdOMVMx8ESFqsyr9nsgBh3WYPwGUuCLMwK3Rt0f21A" crossorigin="anonymous"></script>
+
+<script src="/ai-blog/js/jquery.fitvids.js"></script>
+
+<script>
+	var GOOGLE_CUSTOM_SEARCH_API_KEY = "";
+	var GOOGLE_CUSTOM_SEARCH_ENGINE_ID = "";
+	var ALGOLIA_API_KEY = "";
+	var ALGOLIA_APP_ID = "";
+	var ALGOLIA_INDEX_NAME = "";
+  var AZURE_SERVICE_NAME = "";
+  var AZURE_INDEX_NAME = "";
+  var AZURE_QUERY_KEY = "";
+  var BAIDU_API_ID = "";
+  var SEARCH_SERVICE = "hexo";
+  var ROOT = "/ai-blog/"||"/";
+  if(!ROOT.endsWith('/'))ROOT += '/';
+</script>
+
+<script src="/ai-blog/js/search.js"></script>
+
+
+<script src="/ai-blog/js/app.js"></script>
+
+
+
+  <script>setLoadingBarProgress(100);</script>
+</body>
+</html>

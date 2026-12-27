@@ -8,6 +8,38 @@
     </url>
 
     <url>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/</loc>
+        <lastmod>2026-12-27T16:15:54.717Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/</loc>
+        <lastmod>2026-12-27T16:15:54.710Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/</loc>
+        <lastmod>2026-12-27T16:15:54.702Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/ai-security-weekly-003/</loc>
+        <lastmod>2026-12-27T16:15:54.695Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
         <loc>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/</loc>
         <lastmod>2026-12-27T01:49:38.440Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -264,7 +296,7 @@
     </url>
 
     <url>
-        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2023/07/19/AzureOpenAIService-TokenLimit/</loc>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2023/10/19/AzureOpenAIService-OpenaiPythonLibrary/</loc>
         <lastmod>2026-08-05T05:12:45.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -272,7 +304,7 @@
     </url>
 
     <url>
-        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2023/10/19/AzureOpenAIService-OpenaiPythonLibrary/</loc>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2023/07/19/AzureOpenAIService-TokenLimit/</loc>
         <lastmod>2026-08-05T05:12:45.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -304,7 +336,7 @@
     </url>
 
     <url>
-        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2020/03/07/error-AADSTS650051/</loc>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2021/12/08/enhance-security-check/</loc>
         <lastmod>2026-08-05T05:12:45.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -312,7 +344,7 @@
     </url>
 
     <url>
-        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2021/12/08/enhance-security-check/</loc>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2020/03/07/error-AADSTS650051/</loc>
         <lastmod>2026-08-05T05:12:45.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -336,14 +368,6 @@
     </url>
 
     <url>
-        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2025/05/02/speech-translation-with-custom-speech/</loc>
-        <lastmod>2026-08-05T05:12:45.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
         <loc>https://japan-ai-support-blogs.github.io/ai-blog/2021/04/30/support-request-for-bing-search-apis/</loc>
         <lastmod>2026-08-05T05:12:45.000Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -353,6 +377,14 @@
 
     <url>
         <loc>https://japan-ai-support-blogs.github.io/ai-blog/2020/04/30/test-APIs/</loc>
+        <lastmod>2026-08-05T05:12:45.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ai-blog/2025/05/02/speech-translation-with-custom-speech/</loc>
         <lastmod>2026-08-05T05:12:45.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>

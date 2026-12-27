@@ -4,8 +4,24 @@
   <id>https://japan-ai-support-blogs.github.io/ai-blog/en/security/atom.xml</id>
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/" rel="alternate"/>
-  <updated>2026-12-27T01:49:38.440Z</updated>
+  <updated>2026-12-27T16:15:54.717Z</updated>
   <author><name>jpaiblog</name></author>
+  <entry>
+    <title>Azure AI Security Updates Issue 3 (December 21–27, 2026)</title>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/</id>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/" rel="alternate"/>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-27T16:15:54.702Z</updated>
+    <summary type="text">Foundry disclosure vulnerability mitigated, no customer action required / Changes and deadlines for the new year / Azure ML CLI ml extension update required</summary>
+  </entry>
+  <entry>
+    <title>Checking whether Azure OpenAI / Foundry is under attack — Reviewing logs and detecting threats with Defender for AI Services</title>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/</id>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/" rel="alternate"/>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-27T16:15:54.717Z</updated>
+    <summary type="text">Review metrics, diagnostic logs, and management operations, then continuously detect threats with Defender for AI Services and Azure Monitor</summary>
+  </entry>
   <entry>
     <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026)</title>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/</id>
@@ -23,19 +39,19 @@
     <summary type="text">Govern authentication, networking, models, agents, and logging with Azure Policy</summary>
   </entry>
   <entry>
-    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/" rel="alternate"/>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-19T01:55:31.164Z</updated>
-    <summary type="text">How to disable local authentication and migrate to Microsoft Entra ID and managed identities</summary>
-  </entry>
-  <entry>
     <title>Azure AI Security Updates — Issue 1 (December 7–13, 2026)</title>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/</id>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/" rel="alternate"/>
     <published>2026-12-16T00:00:00.000Z</published>
     <updated>2026-12-17T08:25:40.859Z</updated>
     <summary type="text">Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more</summary>
+  </entry>
+  <entry>
+    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/" rel="alternate"/>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-19T01:55:31.164Z</updated>
+    <summary type="text">How to disable local authentication and migrate to Microsoft Entra ID and managed identities</summary>
   </entry>
 </feed>

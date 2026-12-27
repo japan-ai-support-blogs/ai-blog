@@ -4,8 +4,24 @@
   <id>https://japan-ai-support-blogs.github.io/ai-blog/security/atom.xml</id>
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/security/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/security/" rel="alternate"/>
-  <updated>2026-12-27T01:49:38.433Z</updated>
+  <updated>2026-12-27T16:15:54.710Z</updated>
   <author><name>jpaiblog</name></author>
+  <entry>
+    <title>Azure AI セキュリティ情報 第 3 号（2026 年 12 月 21 日～27 日）</title>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/ai-security-weekly-003/</id>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/ai-security-weekly-003/" rel="alternate"/>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-27T16:15:54.695Z</updated>
+    <summary type="text">Foundry の情報漏えいの脆弱性は対処済み・対応不要／年明けに向けた期限と変更／Azure ML CLI の ml 拡張機能は更新が必要</summary>
+  </entry>
+  <entry>
+    <title>Azure OpenAI / Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知</title>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/</id>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/" rel="alternate"/>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-27T16:15:54.710Z</updated>
+    <summary type="text">メトリック・診断ログ・管理操作を振り返り、Defender for AI Services と Azure Monitor で継続的に検知する</summary>
+  </entry>
   <entry>
     <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/</id>
