@@ -143,7 +143,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T15:14:27.022Z",
+  "generated": "2026-12-27T01:50:33.649Z",
   "indexUrl": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
   "indexUrls": {
     "ja": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
@@ -245,7 +245,7 @@
       "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
       "date": "2026-12-23T00:00:00.000Z",
       "expires": null,
-      "reviewed": null,
+      "reviewed": "2026-12-21",
       "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
     },
     {
@@ -257,7 +257,7 @@
       "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
       "date": "2026-12-23T00:00:00.000Z",
       "expires": null,
-      "reviewed": null,
+      "reviewed": "2026-12-21",
       "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"
     },
     {
@@ -418,46 +418,6 @@
   <section class="meta">
     
     <h2 class="title">
-      <a href="/ai-blog/en/2026/12/23/ai-security-weekly-002/">
-        Azure AI Security Updates — Issue 2 (December 14–20, 2026)
-      </a>
-    </h2>
-    
-    <time>
-      12月 23, 2026
-    </time>
-		
-  </section>
-  <section class="article typo">
-	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
-<p>Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &#x2F; IIS vulnerability known as NemesIIS, JPCERT&#x2F;CC and IPA have reported <strong>AI-agent-assisted attacks affecting organizations in Japan</strong>. We also summarize checks for Azure AI resources ahead of the year-end holidays.</p>
-
-    
-	  <div class="readmore">
-      <a href="/ai-blog/en/2026/12/23/ai-security-weekly-002/">Read More</a>
-    </div>
-    
-    
-    
-	  <div class="full-width auto-padding tags">
-      
-        <a href="/ai-blog/tags/Azure-OpenAI/">Azure OpenAI</a>
-      
-        <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
-      
-        <a href="/ai-blog/tags/Security/">Security</a>
-      
-	  </div>
-    
-  </section>
-</article>
-    </div>
-  
-    <div class='post-wrapper'>
-      <article class="post reveal">
-  <section class="meta">
-    
-    <h2 class="title">
       <a href="/ai-blog/2026/12/23/ai-security-weekly-002/">
         Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）
       </a>
@@ -500,8 +460,8 @@
   <section class="meta">
     
     <h2 class="title">
-      <a href="/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">
-        Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy
+      <a href="/ai-blog/en/2026/12/23/ai-security-weekly-002/">
+        Azure AI Security Updates — Issue 2 (December 14–20, 2026)
       </a>
     </h2>
     
@@ -512,16 +472,11 @@
   </section>
   <section class="article typo">
 	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
-<p>Our <a href="/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a> covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.</p>
-<p>Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. <strong>Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.</strong></p>
-<p>Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.</p>
-<blockquote>
-<p>These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.</p>
-</blockquote>
+<p>Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &#x2F; IIS vulnerability known as NemesIIS, JPCERT&#x2F;CC and IPA have reported <strong>AI-agent-assisted attacks affecting organizations in Japan</strong>. We also summarize checks for Azure AI resources ahead of the year-end holidays.</p>
 
     
 	  <div class="readmore">
-      <a href="/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">Read More</a>
+      <a href="/ai-blog/en/2026/12/23/ai-security-weekly-002/">Read More</a>
     </div>
     
     
@@ -533,8 +488,6 @@
         <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
       
         <a href="/ai-blog/tags/Security/">Security</a>
-      
-        <a href="/ai-blog/tags/Azure-Policy/">Azure Policy</a>
       
 	  </div>
     
@@ -596,6 +549,53 @@
   <section class="meta">
     
     <h2 class="title">
+      <a href="/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">
+        Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy
+      </a>
+    </h2>
+    
+    <time>
+      12月 23, 2026
+    </time>
+		
+  </section>
+  <section class="article typo">
+	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
+<p>Our <a href="/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a> covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.</p>
+<p>Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. <strong>Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.</strong></p>
+<p>Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.</p>
+<blockquote>
+<p>These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.</p>
+</blockquote>
+
+    
+	  <div class="readmore">
+      <a href="/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">Read More</a>
+    </div>
+    
+    
+    
+	  <div class="full-width auto-padding tags">
+      
+        <a href="/ai-blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/ai-blog/tags/Security/">Security</a>
+      
+        <a href="/ai-blog/tags/Azure-Policy/">Azure Policy</a>
+      
+	  </div>
+    
+  </section>
+</article>
+    </div>
+  
+    <div class='post-wrapper'>
+      <article class="post reveal">
+  <section class="meta">
+    
+    <h2 class="title">
       <a href="/ai-blog/en/2026/12/16/ai-security-weekly-001/">
         Azure AI Security Updates — Issue 1 (December 7–13, 2026)
       </a>
@@ -625,49 +625,6 @@
         <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
       
         <a href="/ai-blog/tags/Security/">Security</a>
-      
-	  </div>
-    
-  </section>
-</article>
-    </div>
-  
-    <div class='post-wrapper'>
-      <article class="post reveal">
-  <section class="meta">
-    
-    <h2 class="title">
-      <a href="/ai-blog/2026/12/16/ai-security-weekly-001/">
-        Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）
-      </a>
-    </h2>
-    
-    <time>
-      12月 16, 2026
-    </time>
-		
-  </section>
-  <section class="article typo">
-	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
-<p>今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、<strong>その週のセキュリティ動向と「今週やっておきたいこと」</strong>を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。</p>
-<p>今週は、<strong>AI を使った攻撃の高速化</strong>と、<strong>AI サービスの認証情報を狙う動き</strong>を示す公開情報が相次ぎました。</p>
-
-    
-	  <div class="readmore">
-      <a href="/ai-blog/2026/12/16/ai-security-weekly-001/">Read More</a>
-    </div>
-    
-    
-    
-	  <div class="full-width auto-padding tags">
-      
-        <a href="/ai-blog/tags/Azure-OpenAI/">Azure OpenAI</a>
-      
-        <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
-      
-        <a href="/ai-blog/tags/Security/">Security</a>
-      
-        <a href="/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
       
 	  </div>
     
@@ -711,6 +668,49 @@
         <a href="/ai-blog/tags/Security/">Security</a>
       
         <a href="/ai-blog/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+      
+	  </div>
+    
+  </section>
+</article>
+    </div>
+  
+    <div class='post-wrapper'>
+      <article class="post reveal">
+  <section class="meta">
+    
+    <h2 class="title">
+      <a href="/ai-blog/2026/12/16/ai-security-weekly-001/">
+        Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）
+      </a>
+    </h2>
+    
+    <time>
+      12月 16, 2026
+    </time>
+		
+  </section>
+  <section class="article typo">
+	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
+<p>今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、<strong>その週のセキュリティ動向と「今週やっておきたいこと」</strong>を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。</p>
+<p>今週は、<strong>AI を使った攻撃の高速化</strong>と、<strong>AI サービスの認証情報を狙う動き</strong>を示す公開情報が相次ぎました。</p>
+
+    
+	  <div class="readmore">
+      <a href="/ai-blog/2026/12/16/ai-security-weekly-001/">Read More</a>
+    </div>
+    
+    
+    
+	  <div class="full-width auto-padding tags">
+      
+        <a href="/ai-blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/ai-blog/tags/Security/">Security</a>
+      
+        <a href="/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
       
 	  </div>
     
