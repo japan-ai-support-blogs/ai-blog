@@ -6,7 +6,7 @@
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/atom.xml" rel="self"/>
   
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/"/>
-  <updated>2026-12-27T16:30:00.499Z</updated>
+  <updated>2026-12-27T16:30:00.494Z</updated>
   <id>https://japan-ai-support-blogs.github.io/ai-blog/</id>
   
   <author>
@@ -15,32 +15,6 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
-  
-  <entry>
-    <title>Azure AI Security Updates Issue 3 (December 21–27, 2026)</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-27T16:30:00.499Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Welcome to Issue 3 of Azure AI Security Updates, our last issue of the year. In this issue, we cover an already-mitigated Azure AI Foundry information disclosure vulnerability published the previous week, on December 17, and not covered in Issue 2. We also summarize changes and deadlines to keep in mind around the year-end holidays. Finally, we share a belated notice about an Azure Machine Learning CLI vulnerability published in November.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
-    
-    <category term="Azure Machine Learning" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Machine-Learning/"/>
-    
-    <category term="Azure AI Security Updates" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-Security-Updates/"/>
-    
-  </entry>
   
   <entry>
     <title>Azure AI セキュリティ情報 第 3 号（2026 年 12 月 21 日～27 日）</title>
@@ -69,24 +43,15 @@
   </entry>
   
   <entry>
-    <title>Checking whether Azure OpenAI / Foundry is under attack — Reviewing logs and detecting threats with Defender for AI Services</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/</id>
+    <title>Azure AI Security Updates Issue 3 (December 21–27, 2026)</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/</id>
     <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-27T16:15:54.717Z</updated>
+    <updated>2026-12-27T16:30:00.499Z</updated>
     
     
     <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Our earlier articles covered &lt;a href=&quot;/blog/en/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;moving away from API key authentication&lt;/a&gt; and &lt;a href=&quot;/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/&quot;&gt;enforcing settings with Azure Policy&lt;/a&gt;. Both focus on preventing attacks.&lt;/p&gt;
-&lt;p&gt;However, incidents involving AI agents have shown that attackers can move from intrusion to data exfiltration within hours. We also need to consider the possibility that &lt;strong&gt;an attacker was already inside before preventive measures began&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;This article introduces two steps for checking Azure OpenAI &amp;#x2F; Foundry resources:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Check now:&lt;/strong&gt; Review existing logs for signs of unauthorized use&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Monitor continuously:&lt;/strong&gt; Use Microsoft Defender for Cloud’s AI threat protection (Defender for AI Services) and Azure Monitor alerts to notice anomalies sooner&lt;/li&gt;
-&lt;/ol&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Public documentation was checked on December 27, 2026, and selected procedures were validated in an isolated Azure environment on December 27–28 (JST). The scope was Azure OpenAI S0 in eastus2, gpt-5-mini (2025-08-07, GlobalStandard), Entra ID authentication, and RequestResponse logs sent to AzureDiagnostics. We confirmed a successful request, the published KQL, correlation of caller, tokens, IP, and response code, and activity logging and actual alert generation for a resource group tag update. &lt;strong&gt;Notification delivery, paid enablement and actual detection in Defender for AI Services, Purview, and model scanning were not tested.&lt;/strong&gt; Do not generalize these results to other regions, models, authentication methods, or all management operations. Verify your own environment before operational use. &lt;strong&gt;The absence of anomalies or alerts does not establish that a resource has not been compromised.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;</summary>
+&lt;p&gt;Welcome to Issue 3 of Azure AI Security Updates, our last issue of the year. In this issue, we cover an already-mitigated Azure AI Foundry information disclosure vulnerability published the previous week, on December 17, and not covered in Issue 2. We also summarize changes and deadlines to keep in mind around the year-end holidays. Finally, we share a belated notice about an Azure Machine Learning CLI vulnerability published in November.&lt;/p&gt;</summary>
     
     
     
@@ -97,9 +62,9 @@
     
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
-    <category term="Azure AI Security Updates" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-Security-Updates/"/>
+    <category term="Azure Machine Learning" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Machine-Learning/"/>
     
-    <category term="Microsoft Defender for Cloud" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Defender-for-Cloud/"/>
+    <category term="Azure AI Security Updates" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-Security-Updates/"/>
     
   </entry>
   
@@ -134,6 +99,41 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Microsoft Defender for Cloud" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Defender-for-Cloud/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Checking whether Azure OpenAI / Foundry is under attack — Reviewing logs and detecting threats with Defender for AI Services</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-27T16:15:54.717Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;Our earlier articles covered &lt;a href=&quot;/blog/en/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;moving away from API key authentication&lt;/a&gt; and &lt;a href=&quot;/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/&quot;&gt;enforcing settings with Azure Policy&lt;/a&gt;. Both focus on preventing attacks.&lt;/p&gt;
+&lt;p&gt;However, incidents involving AI agents have shown that attackers can move from intrusion to data exfiltration within hours. We also need to consider the possibility that &lt;strong&gt;an attacker was already inside before preventive measures began&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;This article introduces two steps for checking Azure OpenAI &amp;#x2F; Foundry resources:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Check now:&lt;/strong&gt; Review existing logs for signs of unauthorized use&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monitor continuously:&lt;/strong&gt; Use Microsoft Defender for Cloud’s AI threat protection (Defender for AI Services) and Azure Monitor alerts to notice anomalies sooner&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Public documentation was checked on December 27, 2026, and selected procedures were validated in an isolated Azure environment on December 27–28 (JST). The scope was Azure OpenAI S0 in eastus2, gpt-5-mini (2025-08-07, GlobalStandard), Entra ID authentication, and RequestResponse logs sent to AzureDiagnostics. We confirmed a successful request, the published KQL, correlation of caller, tokens, IP, and response code, and activity logging and actual alert generation for a resource group tag update. &lt;strong&gt;Notification delivery, paid enablement and actual detection in Defender for AI Services, Purview, and model scanning were not tested.&lt;/strong&gt; Do not generalize these results to other regions, models, authentication methods, or all management operations. Verify your own environment before operational use. &lt;strong&gt;The absence of anomalies or alerts does not establish that a resource has not been compromised.&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
+    
+    <category term="Azure AI Security Updates" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-Security-Updates/"/>
     
     <category term="Microsoft Defender for Cloud" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Defender-for-Cloud/"/>
     
@@ -214,20 +214,15 @@
   </entry>
   
   <entry>
-    <title>Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/</id>
+    <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/</id>
     <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-27T01:49:38.433Z</updated>
+    <updated>2026-12-27T16:30:38.764Z</updated>
     
     
     <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;/blog/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;前回の記事&lt;/a&gt;では、Azure OpenAI &amp;#x2F; Foundry の API キー認証をやめ、Microsoft Entra ID とマネージド ID に移行する手順を紹介しました。本記事はその続編です。&lt;/p&gt;
-&lt;p&gt;個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。&lt;strong&gt;Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法&lt;/strong&gt;を整理します。&lt;/p&gt;
-&lt;p&gt;認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;本記事の手順・例は Microsoft Learn の記載に基づきます。2026 年 12 月 21 日の Azure 実動作検証では、ネットワーク制限、モデルの承認条件、ツールの保存時・実行時制御などを一部確認しました。一方、期待どおりに拒否されない更新や、許可したエージェントが拒否される結果もあり、全項目の検証完了ではありません。以下では文書上の仕様と実測を分けて記載します。ポリシー定義・対応リージョン・API の最新仕様を確認し、許可と拒否の両方を試してから本番に適用してください。&lt;/p&gt;
-&lt;/blockquote&gt;</summary>
+&lt;p&gt;Azure AI セキュリティ情報の第 2 号です。今週は、先週お伝えした ASP.NET／IIS の脆弱性（NemesIIS）について、&lt;strong&gt;AI エージェントを使った攻撃で国内の組織にも被害が出ている&lt;/strong&gt;ことが、JPCERT&amp;#x2F;CC と IPA から公表されました。あわせて、年末年始の休暇を前に、Azure AI のリソースで点検しておきたいことをまとめています。&lt;/p&gt;</summary>
     
     
     
@@ -239,8 +234,6 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-    <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
     
   </entry>
   
@@ -274,15 +267,20 @@
   </entry>
   
   <entry>
-    <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/</id>
+    <title>Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/</id>
     <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-27T16:30:38.764Z</updated>
+    <updated>2026-12-27T01:49:38.433Z</updated>
     
     
     <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
-&lt;p&gt;Azure AI セキュリティ情報の第 2 号です。今週は、先週お伝えした ASP.NET／IIS の脆弱性（NemesIIS）について、&lt;strong&gt;AI エージェントを使った攻撃で国内の組織にも被害が出ている&lt;/strong&gt;ことが、JPCERT&amp;#x2F;CC と IPA から公表されました。あわせて、年末年始の休暇を前に、Azure AI のリソースで点検しておきたいことをまとめています。&lt;/p&gt;</summary>
+&lt;p&gt;&lt;a href=&quot;/blog/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;前回の記事&lt;/a&gt;では、Azure OpenAI &amp;#x2F; Foundry の API キー認証をやめ、Microsoft Entra ID とマネージド ID に移行する手順を紹介しました。本記事はその続編です。&lt;/p&gt;
+&lt;p&gt;個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。&lt;strong&gt;Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法&lt;/strong&gt;を整理します。&lt;/p&gt;
+&lt;p&gt;認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;本記事の手順・例は Microsoft Learn の記載に基づきます。2026 年 12 月 21 日の Azure 実動作検証では、ネットワーク制限、モデルの承認条件、ツールの保存時・実行時制御などを一部確認しました。一方、期待どおりに拒否されない更新や、許可したエージェントが拒否される結果もあり、全項目の検証完了ではありません。以下では文書上の仕様と実測を分けて記載します。ポリシー定義・対応リージョン・API の最新仕様を確認し、許可と拒否の両方を試してから本番に適用してください。&lt;/p&gt;
+&lt;/blockquote&gt;</summary>
     
     
     
@@ -294,6 +292,8 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
     
   </entry>
   
@@ -346,31 +346,6 @@
   </entry>
   
   <entry>
-    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-19T01:55:31.164Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
-&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
-    
-    <category term="Microsoft Entra ID" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Entra-ID/"/>
-    
-  </entry>
-  
-  <entry>
     <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/"/>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
@@ -392,6 +367,31 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Microsoft Entra ID" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Entra-ID/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-19T01:55:31.164Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
+&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Microsoft Entra ID" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Entra-ID/"/>
     
