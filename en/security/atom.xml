@@ -4,14 +4,14 @@
   <id>https://japan-ai-support-blogs.github.io/ai-blog/en/security/atom.xml</id>
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/" rel="alternate"/>
-  <updated>2026-12-27T16:15:54.717Z</updated>
+  <updated>2026-12-27T16:30:38.769Z</updated>
   <author><name>jpaiblog</name></author>
   <entry>
     <title>Azure AI Security Updates Issue 3 (December 21–27, 2026)</title>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/</id>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/" rel="alternate"/>
     <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-27T16:15:54.702Z</updated>
+    <updated>2026-12-27T16:30:00.499Z</updated>
     <summary type="text">Foundry disclosure vulnerability mitigated, no customer action required / Changes and deadlines for the new year / Azure ML CLI ml extension update required</summary>
   </entry>
   <entry>
@@ -27,7 +27,7 @@
     <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/</id>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/" rel="alternate"/>
     <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-21T13:32:08.909Z</updated>
+    <updated>2026-12-27T16:30:38.769Z</updated>
     <summary type="text">AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks</summary>
   </entry>
   <entry>
@@ -43,7 +43,7 @@
     <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/</id>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/" rel="alternate"/>
     <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-17T08:25:40.859Z</updated>
+    <updated>2026-12-27T16:30:38.758Z</updated>
     <summary type="text">Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more</summary>
   </entry>
   <entry>
