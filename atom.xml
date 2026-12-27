@@ -214,15 +214,20 @@
   </entry>
   
   <entry>
-    <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/</id>
+    <title>Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/</id>
     <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-27T16:30:38.764Z</updated>
+    <updated>2026-12-27T01:49:38.433Z</updated>
     
     
     <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
-&lt;p&gt;Azure AI セキュリティ情報の第 2 号です。今週は、先週お伝えした ASP.NET／IIS の脆弱性（NemesIIS）について、&lt;strong&gt;AI エージェントを使った攻撃で国内の組織にも被害が出ている&lt;/strong&gt;ことが、JPCERT&amp;#x2F;CC と IPA から公表されました。あわせて、年末年始の休暇を前に、Azure AI のリソースで点検しておきたいことをまとめています。&lt;/p&gt;</summary>
+&lt;p&gt;&lt;a href=&quot;/blog/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;前回の記事&lt;/a&gt;では、Azure OpenAI &amp;#x2F; Foundry の API キー認証をやめ、Microsoft Entra ID とマネージド ID に移行する手順を紹介しました。本記事はその続編です。&lt;/p&gt;
+&lt;p&gt;個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。&lt;strong&gt;Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法&lt;/strong&gt;を整理します。&lt;/p&gt;
+&lt;p&gt;認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;本記事の手順・例は Microsoft Learn の記載に基づきます。2026 年 12 月 21 日の Azure 実動作検証では、ネットワーク制限、モデルの承認条件、ツールの保存時・実行時制御などを一部確認しました。一方、期待どおりに拒否されない更新や、許可したエージェントが拒否される結果もあり、全項目の検証完了ではありません。以下では文書上の仕様と実測を分けて記載します。ポリシー定義・対応リージョン・API の最新仕様を確認し、許可と拒否の両方を試してから本番に適用してください。&lt;/p&gt;
+&lt;/blockquote&gt;</summary>
     
     
     
@@ -234,6 +239,8 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
     
   </entry>
   
@@ -267,47 +274,15 @@
   </entry>
   
   <entry>
-    <title>Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/</id>
+    <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/</id>
     <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-27T01:49:38.433Z</updated>
+    <updated>2026-12-27T16:30:38.764Z</updated>
     
     
     <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;/blog/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;前回の記事&lt;/a&gt;では、Azure OpenAI &amp;#x2F; Foundry の API キー認証をやめ、Microsoft Entra ID とマネージド ID に移行する手順を紹介しました。本記事はその続編です。&lt;/p&gt;
-&lt;p&gt;個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。&lt;strong&gt;Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法&lt;/strong&gt;を整理します。&lt;/p&gt;
-&lt;p&gt;認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;本記事の手順・例は Microsoft Learn の記載に基づきます。2026 年 12 月 21 日の Azure 実動作検証では、ネットワーク制限、モデルの承認条件、ツールの保存時・実行時制御などを一部確認しました。一方、期待どおりに拒否されない更新や、許可したエージェントが拒否される結果もあり、全項目の検証完了ではありません。以下では文書上の仕様と実測を分けて記載します。ポリシー定義・対応リージョン・API の最新仕様を確認し、許可と拒否の両方を試してから本番に適用してください。&lt;/p&gt;
-&lt;/blockquote&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
-    
-    <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-    <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-27T16:30:38.754Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
-&lt;p&gt;今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、&lt;strong&gt;その週のセキュリティ動向と「今週やっておきたいこと」&lt;/strong&gt;を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。&lt;/p&gt;
-&lt;p&gt;今週は、&lt;strong&gt;AI を使った攻撃の高速化&lt;/strong&gt;と、&lt;strong&gt;AI サービスの認証情報を狙う動き&lt;/strong&gt;を示す公開情報が相次ぎました。&lt;/p&gt;</summary>
+&lt;p&gt;Azure AI セキュリティ情報の第 2 号です。今週は、先週お伝えした ASP.NET／IIS の脆弱性（NemesIIS）について、&lt;strong&gt;AI エージェントを使った攻撃で国内の組織にも被害が出ている&lt;/strong&gt;ことが、JPCERT&amp;#x2F;CC と IPA から公表されました。あわせて、年末年始の休暇を前に、Azure AI のリソースで点検しておきたいことをまとめています。&lt;/p&gt;</summary>
     
     
     
@@ -342,6 +317,31 @@
     <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
     
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-27T16:30:38.754Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
+&lt;p&gt;今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、&lt;strong&gt;その週のセキュリティ動向と「今週やっておきたいこと」&lt;/strong&gt;を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。&lt;/p&gt;
+&lt;p&gt;今週は、&lt;strong&gt;AI を使った攻撃の高速化&lt;/strong&gt;と、&lt;strong&gt;AI サービスの認証情報を狙う動き&lt;/strong&gt;を示す公開情報が相次ぎました。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
+    
+    <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
     
   </entry>
   
