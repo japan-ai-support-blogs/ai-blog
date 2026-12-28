@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <title>Modified Abuse Monitoring（不正使用監視の変更）の適用範囲と、適用状況の確認方法 | Japan Cognitive Services Support Blog</title>
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/site.webmanifest">
+  <link rel="mask-icon" href="https://japan-ai-support-blogs.github.io/ai-blog/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" href="/ai-blog/atom.xml" title="Japan Cognitive Services Support Blog" type="application/atom+xml">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="こんにちは、Azure AI サポート チームです。 この記事では、Foundry Models sold by Azure の Abuse Monitoring について、 Modified Abuse Monitoring (MAM) の適用範囲と MAM の適用状況の確認方法を、よくあるご質問をベースにご案内します。  対象期間：本記事は 2026 年 12 月 24 日時点での情報に基づき">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Modified Abuse Monitoring（不正使用監視の変更）の適用範囲と、適用状況の確認方法">
+<meta property="og:url" content="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/24/modified-abuse-monitoring-status-check/index.html">
+<meta property="og:site_name" content="Japan Cognitive Services Support Blog">
+<meta property="og:description" content="こんにちは、Azure AI サポート チームです。 この記事では、Foundry Models sold by Azure の Abuse Monitoring について、 Modified Abuse Monitoring (MAM) の適用範囲と MAM の適用状況の確認方法を、よくあるご質問をベースにご案内します。  対象期間：本記事は 2026 年 12 月 24 日時点での情報に基づき">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-24T03:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-28T00:26:25.036Z">
+<meta property="article:author" content="jpaiblog">
+<meta property="article:tag" content="Azure OpenAI">
+<meta property="article:tag" content="Microsoft Foundry">
+<meta property="article:tag" content="不正使用監視">
+<meta property="article:tag" content="Modified Abuse Monitoring">
+<meta property="article:tag" content="データ プライバシー">
+<meta name="twitter:card" content="summary">
+    
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
+  
+<link rel="stylesheet" href="/ai-blog/style.css">
+
+<link rel="stylesheet" href="/ai-blog/security-assets/security.css">
+
+  <script>
+    function setLoadingBarProgress(num) {
+      document.getElementById('loading-bar').style.width=num+"%";
+    }
+  </script>
+  <meta name="google-site-verification" content="pWQqMJ7gh1mrMlGHKKrGh0r1IqaWrJc1dWnZowSZW-c" />
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body>
+  
+
+  <div id="loading-bar-wrapper">
+  <div id="loading-bar"></div>
+</div>
+
+
+  <script>setLoadingBarProgress(20)</script> 
+  <header class="l_header">
+	<div class='wrapper'>
+		<div class="nav-main container container--flex">
+			<a class="logo flat-box" href='/ai-blog/' >
+				Japan Cognitive Services Support Blog
+			</a>
+			<div class='menu'>
+				<ul class='h-list'>
+					
+						<li>
+							<a class='flat-box nav-home' href='/ai-blog/'>
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-archives' href='/ai-blog/archives'>
+								Archives
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-security' href='https://japan-ai-support-blogs.github.io/ai-blog/security/'>
+								Security Updates
+							</a>
+						</li>
+					
+				</ul>
+				<div class='underline'></div>
+			</div>
+			
+				<div class="m_search">
+					<form name="searchform" class="form u-search-form">
+						<input type="text" class="input u-search-input" placeholder="Search" />
+						<span class="icon icon-search"></span>
+					</form>
+				</div>
+			
+			<ul class='switcher h-list'>
+				
+					<li class='s-search'><a href='javascript:void(0)'><span class="icon icon-search flat-box"></span></a></li>
+				
+				<li class='s-menu'><a href='javascript:void(0)'><span class="icon icon-menu flat-box"></span></a></li>
+			</ul>
+		</div>
+		
+		<div class='nav-sub container container--flex'>
+			<a class="logo" class="flat-box" href='javascript:void(0)'>
+				Word of Forks
+			</a>
+
+			<ul class='switcher h-list'>
+				<li class='s-comment'><a href='javascript:void(0)'><span class="icon icon-chat_bubble_outline flat-box"></span></a></li>
+				<li class='s-top'><a href='javascript:void(0)'><span class="icon icon-arrow_upward flat-box"></span></a></li>
+				<li class='s-toc'><a href='javascript:void(0)'><span class="icon icon-format_list_numbered flat-box"></span></a></li>
+			</ul>
+		</div>
+	</div>
+</header>
+<aside class="menu-phone">
+	<nav>
+		
+			<a href="/ai-blog/" class="nav-home nav">
+				Home
+			</a>
+		
+			<a href="/ai-blog/archives" class="nav-archives nav">
+				Archives
+			</a>
+		
+			<a href="https://japan-ai-support-blogs.github.io/ai-blog/security/" class="nav-security nav">
+				Security Updates
+			</a>
+		
+	</nav>
+</aside>
+<aside id="security-banner" class="security-banner" role="region" aria-label="Azure AI セキュリティ情報" hidden>
+  <div class="security-banner-inner">
+    <div class="security-banner-main">
+      <strong data-security-title></strong>
+      <p class="security-summary" data-security-summary></p>
+    </div>
+    <nav aria-label="セキュリティ情報のリンク">
+      <a data-security-read>最新号を読む →</a>
+      <a href="https://japan-ai-support-blogs.github.io/ai-blog/security/" data-security-index>一覧</a>
+      <a href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/" data-security-language="en" data-security-toggle lang="en" hreflang="en">English</a>
+    </nav>
+    <button type="button" aria-label="閉じる" data-security-close>×</button>
+    <div class="security-guide" data-security-guide hidden></div>
+  </div>
+</aside>
+<script type="application/json" id="security-feed">{
+  "generated": "2026-12-28T00:27:03.512Z",
+  "indexUrl": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
+  "indexUrls": {
+    "ja": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
+    "en": "https://japan-ai-support-blogs.github.io/ai-blog/en/security/"
+  },
+  "labels": {
+    "ja": {
+      "title": "Azure AI セキュリティ情報",
+      "subscribe": "セキュリティ情報を RSS で購読",
+      "intro": "Azure OpenAI・Microsoft Foundry・Azure Machine Learning をお使いの方向けのセキュリティ情報です。",
+      "emergency": "臨時のお知らせ",
+      "latest": "最新号",
+      "guides": "実践ガイド（常設）",
+      "backnumbers": "バックナンバー（過去 3 か月）",
+      "read": "読む →",
+      "readLatest": "最新号を読む →",
+      "readDetails": "詳細を読む →",
+      "list": "一覧",
+      "close": "閉じる",
+      "urgent": "緊急：",
+      "newGuide": "新着ガイド：",
+      "languages": "表示言語",
+      "links": "セキュリティ情報のリンク",
+      "empty": "現在掲載中の定期号はありません。",
+      "reviewed": "最終確認日：",
+      "reviewCycle": "（6 か月ごとに見直し）",
+      "published": "公開日：",
+      "period": "対象期間：",
+      "asOf": "この号の内容は公開日時点の情報です。",
+      "expired": "この号は掲載期間を過ぎています。",
+      "expiredDetail": "内容が古くなっている可能性があります。最新の情報は一覧をご覧ください。",
+      "retention": "掲載から 3 か月（90 日）を過ぎた号は一覧から外しています。最新の情報はこちらをご確認ください：",
+      "msrc": "MSRC のセキュリティ更新プログラム ガイド",
+      "backLink": "バックナンバー一覧へ",
+      "guideLink": "実践ガイド一覧へ"
+    },
+    "en": {
+      "title": "Azure AI Security Updates",
+      "subscribe": "Subscribe to security updates via RSS",
+      "intro": "Security information for users of Azure OpenAI, Microsoft Foundry, and Azure Machine Learning.",
+      "emergency": "Urgent notices",
+      "latest": "Latest issue",
+      "guides": "Practical guides (permanent)",
+      "backnumbers": "Previous issues (past 3 months)",
+      "read": "Read →",
+      "readLatest": "Read latest issue →",
+      "readDetails": "Read details →",
+      "list": "All updates",
+      "close": "Close",
+      "urgent": "Urgent: ",
+      "newGuide": "New guide: ",
+      "languages": "Language",
+      "links": "Security update links",
+      "empty": "There are no current regular issues.",
+      "reviewed": "Last reviewed: ",
+      "reviewCycle": "(review every 6 months)",
+      "published": "Published: ",
+      "period": "Coverage: ",
+      "asOf": "This issue reflects information available at the time of publication.",
+      "expired": "This issue is no longer current.",
+      "expiredDetail": "Its contents may be out of date. Visit the updates page for current information.",
+      "retention": "Issues older than 3 months (90 days) are removed from this list. For the latest information, see:",
+      "msrc": "MSRC Security Update Guide",
+      "backLink": "Previous issues",
+      "guideLink": "Practical guides"
+    }
+  },
+  "items": [
+    {
+      "id": "ai-security-weekly-003-en",
+      "translationKey": "ai-security-weekly-003",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates Issue 3 (December 21–27, 2026)",
+      "summary": "Foundry disclosure vulnerability mitigated, no customer action required / Changes and deadlines for the new year / Azure ML CLI ml extension update required",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/ai-security-weekly-003/"
+    },
+    {
+      "id": "ai-security-weekly-003",
+      "translationKey": "ai-security-weekly-003",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 3 号（2026 年 12 月 21 日～27 日）",
+      "summary": "Foundry の情報漏えいの脆弱性は対処済み・対応不要／年明けに向けた期限と変更／Azure ML CLI の ml 拡張機能は更新が必要",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/ai-security-weekly-003/"
+    },
+    {
+      "id": "azure-ai-threat-detection-guide-en",
+      "translationKey": "azure-ai-threat-detection-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Checking whether Azure OpenAI / Foundry is under attack — Reviewing logs and detecting threats with Defender for AI Services",
+      "summary": "Review metrics, diagnostic logs, and management operations, then continuously detect threats with Defender for AI Services and Azure Monitor",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-28",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/29/azure-ai-threat-detection-guide/"
+    },
+    {
+      "id": "azure-ai-threat-detection-guide",
+      "translationKey": "azure-ai-threat-detection-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry が「いま攻撃を受けていないか」を確かめる ― ログの振り返りと Defender for AI Services による検知",
+      "summary": "メトリック・診断ログ・管理操作を振り返り、Defender for AI Services と Azure Monitor で継続的に検知する",
+      "date": "2026-12-29T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-28",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/29/azure-ai-threat-detection-guide/"
+    },
+    {
+      "id": "ai-security-weekly-002-en",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 2 (December 14–20, 2026)",
+      "summary": "AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "ai-security-weekly-002",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）",
+      "summary": "AI エージェントによる攻撃が国内でも確認／エージェントのツール制御と間接プロンプト インジェクション／年末年始前の AI リソース点検",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide-en",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy",
+      "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-21",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く",
+      "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-21",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "ai-security-weekly-001-en",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 1 (December 7–13, 2026)",
+      "summary": "Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "ai-security-weekly-001",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）",
+      "summary": "AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide-en",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities",
+      "summary": "How to disable local authentication and migrate to Microsoft Entra ID and managed identities",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順",
+      "summary": "disableLocalAuth とマネージド ID への移行手順",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/"
+    }
+  ]
+}</script>
+<script defer src="/ai-blog/security-assets/rules.js"></script>
+<script defer src="/ai-blog/security-assets/banner.js"></script>
+
+    <script>setLoadingBarProgress(40);</script>
+  <div class="l_body">
+    <div class='container clearfix'>
+      <div class='l_main'>
+        
+<article id="post-modified-abuse-monitoring-status-check"
+  class="post white-box article-type-post"
+  itemscope itemprop="blogPost">
+	<section class='meta'>
+	<h2 class="title">
+  	<a href="/ai-blog/2026/12/24/modified-abuse-monitoring-status-check/">
+    	Modified Abuse Monitoring（不正使用監視の変更）の適用範囲と、適用状況の確認方法
+    </a>
+  </h2>
+	<time>
+	  12月 24, 2026
+	</time>
+	
+	</section>
+	
+		<section class="toc-wrapper"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Modified-Abuse-Monitoring-MAM-%E3%81%AE%E9%81%A9%E7%94%A8%E7%AF%84%E5%9B%B2"><span class="toc-number">1.</span> <span class="toc-text">Modified Abuse Monitoring (MAM) の適用範囲</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F"><span class="toc-number">2.</span> <span class="toc-text">よくある質問</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1-%E5%9F%BA%E6%BA%96%E6%97%A5-2027-%E5%B9%B4-1-%E6%9C%88-15-%E6%97%A5-%E3%81%AB%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A7-MAM-%E3%81%8C%E7%B5%82%E4%BA%86%E3%81%97%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.1</span> <span class="toc-text">Q. 基準日 (2027 年 1 月 15 日) にすべてのモデルで MAM が終了しますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2-%E7%8F%BE%E5%9C%A8%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AF-MAM-%E3%81%AE%E5%AF%BE%E8%B1%A1%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.2</span> <span class="toc-text">Q. 現在使っているモデルは MAM の対象ですか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3-MAM-%E3%81%8C%E9%81%A9%E7%94%A8%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.3</span> <span class="toc-text">Q. MAM が適用されているかを確認できますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4-%E7%8F%BE%E5%9C%A8%E3%81%AE-%E2%80%9CMicrosoft%E2%80%99s-updated-approach%E2%80%9D-%E3%81%AB%E7%A7%BB%E8%A1%8C%E3%81%99%E3%82%8B%E5%89%8D%E3%81%AE-Abuse-Monitoring-%E3%81%AB%E3%81%8A%E3%81%84%E3%81%A6%E3%80%81%E5%85%A5%E5%8A%9B%E3%81%95%E3%82%8C%E3%81%9F%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%84%E5%87%BA%E5%8A%9B%E3%81%95%E3%82%8C%E3%81%9F%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%81%AB%E5%AF%BE%E3%81%97%E3%81%A6%E3%80%81%E4%BA%BA%E3%81%AB%E3%82%88%E3%82%8B%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.4</span> <span class="toc-text">Q. 現在の (“Microsoft’s updated approach” に移行する前の) Abuse Monitoring において、入力されたプロンプトや出力されたコンテンツに対して、人によるレビューはありますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q5-1%E4%BA%BA%E3%81%AE%E4%B8%8D%E6%AD%A3%E4%BD%BF%E7%94%A8%E3%81%A7-Azure-%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%84%E3%82%B5%E3%83%96%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E5%85%A8%E4%BD%93%E3%81%8C%E5%BD%B1%E9%9F%BF%E3%82%92%E5%8F%97%E3%81%91%E3%82%8B-%E4%BE%8B-%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E9%81%95%E5%8F%8D%E3%81%A7%E5%81%9C%E6%AD%A2%E3%81%95%E3%82%8C%E3%82%8B-%E3%83%AA%E3%82%B9%E3%82%AF%E3%82%92%E6%B8%9B%E3%82%89%E3%81%9B%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.5</span> <span class="toc-text">Q. 1人の不正使用で Azure リソースやサブスクリプション全体が影響を受ける (例. ポリシー違反で停止される) リスクを減らせますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q6-Claude-%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%82%82%E5%90%8C%E3%81%98-MAM-%E3%81%8C%E9%81%A9%E7%94%A8%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.6</span> <span class="toc-text">Q. Claude モデルにも同じ MAM が適用されますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q7-MAM-%E3%81%AE%E7%94%B3%E8%AB%8B%E3%81%A8%E5%AF%A9%E6%9F%BB%E7%8A%B6%E6%B3%81%E3%81%AF%E3%81%A9%E3%81%93%E3%81%AB%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%82%92%E3%81%99%E3%82%8C%E3%81%B0%E5%88%86%E3%81%8B%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.7</span> <span class="toc-text">Q. MAM の申請と審査状況はどこに問い合わせをすれば分かりますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q8-MAM-%E3%81%8C%E9%81%A9%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8C%E3%81%B0%E3%80%81%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E4%BF%9D%E5%AD%98%E3%81%8C%E5%81%9C%E6%AD%A2%E3%81%97%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F-%E3%81%84%E3%82%8F%E3%82%86%E3%82%8B-Zero-Data-Retention-%E3%81%A8%E5%90%8C%E3%81%98%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.8</span> <span class="toc-text">Q. MAM が適用されれば、すべてのデータ保存が停止しますか？ (いわゆる Zero Data Retention と同じになりますか？)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q9-%E4%BB%8A%E5%BE%8C%E9%81%A9%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8B-%E2%80%9CMicrosoft%E2%80%99s-updated-approach%E2%80%9D-%E3%81%AE%E8%A9%B3%E7%B4%B0%E3%82%92%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84%E3%80%82"><span class="toc-number">2.9</span> <span class="toc-text">Q. 今後適用される “Microsoft’s updated approach” の詳細を知りたい。</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q10-2027-%E5%B9%B4-1-%E6%9C%88-15-%E6%97%A5%E4%BB%A5%E9%99%8D%E3%81%AB%E5%88%9D%E3%82%81%E3%81%A6%E6%8F%90%E4%BE%9B%E3%81%95%E3%82%8C%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A7%E3%80%81MAM-%E3%81%AB%E4%BB%A3%E3%82%8F%E3%81%A3%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BF%9D%E5%AD%98%E3%81%97%E3%81%AA%E3%81%84%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.10</span> <span class="toc-text">Q. 2027 年 1 月 15 日以降に初めて提供されるモデルで、MAM に代わってデータを保存しないオプションはありますか？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%8F%82%E8%80%83%E6%83%85%E5%A0%B1"><span class="toc-number">3.</span> <span class="toc-text">参考情報</span></a></li></ol></section>
+	
+	<section class="article typo">
+  	<div class="article-entry" itemprop="articleBody">
+      <p>こんにちは、Azure AI サポート チームです。</p>
+<p>この記事では、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring">Foundry Models sold by Azure の Abuse Monitoring</a> について、 Modified Abuse Monitoring (MAM) の適用範囲と MAM の適用状況の確認方法を、よくあるご質問をベースにご案内します。</p>
+<blockquote>
+<p><strong>対象期間</strong>：本記事は 2026 年 12 月 24 日時点での情報に基づきます。公開ドキュメントが更新された場合は、そちらを優先してください。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="1-Modified-Abuse-Monitoring-MAM-の適用範囲" data-numbered-heading><a href="#1-Modified-Abuse-Monitoring-MAM-の適用範囲" class="headerlink" title="1. Modified Abuse Monitoring (MAM) の適用範囲"></a><span class="heading-number">1.</span> Modified Abuse Monitoring (MAM) の適用範囲</h2><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring">公開ドキュメント</a>では、次の区分が説明されています。</p>
+<table>
+<thead>
+<tr>
+<th>モデルの区分</th>
+<th>MAM の扱い</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2027 年 1 月 15 日より前に利用可能になったモデル</td>
+<td>既存の承認に基づく MAM は継続</td>
+</tr>
+<tr>
+<td>2027 年 1 月 15 日以降に初めて利用可能になるモデル</td>
+<td>MAM は適用されず、更新されたデータ保持・アクセス・安全性監視の方針 (Microsoft’s updated approach) が適用</td>
+</tr>
+</tbody></table>
+<p>現在ご利用の Azure サブスクリプションが既存の MAM の承認の対象かどうか、また利用モデルがこの区分に該当するかについては、最新の <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy?tabs=azure-portal">Data, privacy, and security for Models sold by Azure in Microsoft Foundry</a> を確認してください。</p>
+<h2 id="2-よくある質問" data-numbered-heading><a href="#2-よくある質問" class="headerlink" title="2. よくある質問"></a><span class="heading-number">2.</span> よくある質問</h2><h3 id="Q1-基準日-2027-年-1-月-15-日-にすべてのモデルで-MAM-が終了しますか？" data-numbered-heading><a href="#Q1-基準日-2027-年-1-月-15-日-にすべてのモデルで-MAM-が終了しますか？" class="headerlink" title="Q1. 基準日 (2027 年 1 月 15 日) にすべてのモデルで MAM が終了しますか？"></a><span class="heading-number">2.1</span> Q. 基準日 (2027 年 1 月 15 日) にすべてのモデルで MAM が終了しますか？</h3><p>A. いいえ。基準日より前に利用可能になったモデルについては既存の MAM の承認に基づくデータの取り扱いが継続します。すべてのモデルで一律に MAM が終了するものではありません。</p>
+<h3 id="Q2-現在使っているモデルは-MAM-の対象ですか？" data-numbered-heading><a href="#Q2-現在使っているモデルは-MAM-の対象ですか？" class="headerlink" title="Q2. 現在使っているモデルは MAM の対象ですか？"></a><span class="heading-number">2.2</span> Q. 現在使っているモデルは MAM の対象ですか？</h3><p>A. 判断の基準は、そのモデルが初めて利用可能になった日です。2027 年 1 月 15 日より前に利用可能になったモデルには、既存の承認が引き続き適用されます。</p>
+<h3 id="Q3-MAM-が適用されているかを確認できますか？" data-numbered-heading><a href="#Q3-MAM-が適用されているかを確認できますか？" class="headerlink" title="Q3. MAM が適用されているかを確認できますか？"></a><span class="heading-number">2.3</span> Q. MAM が適用されているかを確認できますか？</h3><p>A. 不正使用監視用のデータ保存設定は、 Microsoft Foundry リソースの <code>capabilities</code> にある <code>ContentLogging</code> でご確認いただけます。詳細な手順は <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy?tabs=azure-portal#how-can-a-customer-verify-if-data-storage-for-abuse-monitoring-is-off">How can a customer verify if data storage for abuse monitoring is off?</a> を併せて参照してください。</p>
+<p><strong>Azure ポータル</strong></p>
+<ol>
+<li>対象の Foundry／Azure OpenAI リソースを開いてください。</li>
+<li>[概要] の [JSON ビュー] を選択してください。</li>
+<li><code>properties</code> の <code>capabilities</code> に次の項目があるか確認します。</li>
+</ol>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span> <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;ContentLogging&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="string">&quot;false&quot;</span> <span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>Azure CLI</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">az cognitiveservices account show \</span><br><span class="line">  --name <span class="string">&quot;&lt;resource-name&gt;&quot;</span> \</span><br><span class="line">  --resource-group <span class="string">&quot;&lt;resource-group&gt;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>MAM が承認されている Azure サブスクリプションでは <code>ContentLogging=false</code> が表示されます。 MAM が承認されていない Azure サブスクリプションでは ContentLogging の項目自体が表示されません。</p>
+</blockquote>
+<h3 id="Q4-現在の-“Microsoft’s-updated-approach”-に移行する前の-Abuse-Monitoring-において、入力されたプロンプトや出力されたコンテンツに対して、人によるレビューはありますか？" data-numbered-heading><a href="#Q4-現在の-“Microsoft’s-updated-approach”-に移行する前の-Abuse-Monitoring-において、入力されたプロンプトや出力されたコンテンツに対して、人によるレビューはありますか？" class="headerlink" title="Q4. 現在の (“Microsoft’s updated approach” に移行する前の) Abuse Monitoring において、入力されたプロンプトや出力されたコンテンツに対して、人によるレビューはありますか？"></a><span class="heading-number">2.4</span> Q. 現在の (“Microsoft’s updated approach” に移行する前の) Abuse Monitoring において、入力されたプロンプトや出力されたコンテンツに対して、人によるレビューはありますか？</h3><p>A. 既定の監視では、不正使用の可能性があるプロンプトや応答がサンプリングされ、機械的に行われる自動化されたレビューと、必要に応じて人間によるレビューの対象になる場合があります。人間によるレビューは承認された Microsoft 従業員が、承認された JIT アクセスと Secure Access Workstation を使って行います。</p>
+<p>MAM が適用されている場合、不正使用監視を目的としたデータの保存と人によるレビューは行われません。ただし、データの保存を伴わない自動的な監視は継続します。</p>
+<h3 id="Q5-1人の不正使用で-Azure-リソースやサブスクリプション全体が影響を受ける-例-ポリシー違反で停止される-リスクを減らせますか？" data-numbered-heading><a href="#Q5-1人の不正使用で-Azure-リソースやサブスクリプション全体が影響を受ける-例-ポリシー違反で停止される-リスクを減らせますか？" class="headerlink" title="Q5. 1人の不正使用で Azure リソースやサブスクリプション全体が影響を受ける (例. ポリシー違反で停止される) リスクを減らせますか？"></a><span class="heading-number">2.5</span> Q. 1人の不正使用で Azure リソースやサブスクリプション全体が影響を受ける (例. ポリシー違反で停止される) リスクを減らせますか？</h3><p>A. 対応する API では、安全識別子（<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring#use-safety-identifiers-in-microsoft-foundry">safety identifier</a>）の利用をご検討ください。エンドユーザーごとに一意で匿名の値を送信することで、個人単位の監視・対処を支援できます。</p>
+<p>注意点:</p>
+<ul>
+<li>ユーザー名やメール アドレスをそのまま送らず、キー付きハッシュなどを使ってください。</li>
+<li>長さは 128 文字以下にしてください。実際の API のフィールド名と制約を確認してください。</li>
+<li>Chat Completions／Responses の対応モデルと API バージョンを確認してください。</li>
+<li>識別子を送ってもリソースや Azure サブスクリプション全体への対処 (例. 停止措置) が行われないことの完全な保証にはなりません。</li>
+</ul>
+<h3 id="Q6-Claude-モデルにも同じ-MAM-が適用されますか？" data-numbered-heading><a href="#Q6-Claude-モデルにも同じ-MAM-が適用されますか？" class="headerlink" title="Q6. Claude モデルにも同じ MAM が適用されますか？"></a><span class="heading-number">2.6</span> Q. Claude モデルにも同じ MAM が適用されますか？</h3><p>A. いいえ。<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-hosting-comparison#at-a-glance">Claude モデルのデータ処理は Anthropic によって行われます</a>。Claude モデルは Foundry Models sold by Azure には含まれておらず、MAM は適用されません。例えば Zero Data Retention (ZDR) は Anthropic 社によって独立して管理されています。詳細は以下の Anthropic の利用規約と <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy">Data, privacy, and security for Claude models in Microsoft Foundry</a> を確認してください。</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/legal/data-processing-addendum">Anthropic’s Data processing Addendum</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/legal/commercial-terms">Anthropic’s Commercial Terms of Service</a></li>
+</ul>
+<h3 id="Q7-MAM-の申請と審査状況はどこに問い合わせをすれば分かりますか？" data-numbered-heading><a href="#Q7-MAM-の申請と審査状況はどこに問い合わせをすれば分かりますか？" class="headerlink" title="Q7. MAM の申請と審査状況はどこに問い合わせをすれば分かりますか？"></a><span class="heading-number">2.7</span> Q. MAM の申請と審査状況はどこに問い合わせをすれば分かりますか？</h3><p>A. MAM は <a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=2185110">Product Terms</a> で規定された <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/limited-access">Limited Access</a> に該当します。審査状況のお問い合わせは、申請フォームに記載の連絡先にお問い合わせください。関連する <a href="/ai-blog/2025/04/10/AzureOpenAIService-FAQ/">Azure OpenAI Service の FAQ</a> も参照してください。</p>
+<h3 id="Q8-MAM-が適用されれば、すべてのデータ保存が停止しますか？-いわゆる-Zero-Data-Retention-と同じになりますか？" data-numbered-heading><a href="#Q8-MAM-が適用されれば、すべてのデータ保存が停止しますか？-いわゆる-Zero-Data-Retention-と同じになりますか？" class="headerlink" title="Q8. MAM が適用されれば、すべてのデータ保存が停止しますか？ (いわゆる Zero Data Retention と同じになりますか？)"></a><span class="heading-number">2.8</span> Q. MAM が適用されれば、すべてのデータ保存が停止しますか？ (いわゆる Zero Data Retention と同じになりますか？)</h3><p>A. いいえ。MAM の対象となるのは、不正使用監視のためのデータ保存と人によるレビューです。**<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy?tabs=azure-portal#data-storage-for-models-sold-by-azure-features">機能を提供するための保存</a>まで、一律に停止するものではありません。**</p>
+<p>たとえば、Responses API では、利用する機能と設定に応じてメッセージ履歴やその他のデータが保存されます。アップロードしたファイルやベクター ストアなども、不正使用監視を目的としたデータの保存とは別です。</p>
+<p>そのため、MAM の適用状況を表す <code>ContentLogging=false</code> を確認しても、「クラウドに一切のデータが保存されない」とは判断できません。利用する API・機能ごとの保存設定、保持期間、削除方法を確認してください。</p>
+<h3 id="Q9-今後適用される-“Microsoft’s-updated-approach”-の詳細を知りたい。" data-numbered-heading><a href="#Q9-今後適用される-“Microsoft’s-updated-approach”-の詳細を知りたい。" class="headerlink" title="Q9. 今後適用される “Microsoft’s updated approach” の詳細を知りたい。"></a><span class="heading-number">2.9</span> Q. 今後適用される “Microsoft’s updated approach” の詳細を知りたい。</h3><p>最新の公開ドキュメントを参照してください。ドキュメントに記載が無い将来の予定についてはサポートにお問い合わせいただいても回答できません。</p>
+<h3 id="Q10-2027-年-1-月-15-日以降に初めて提供されるモデルで、MAM-に代わってデータを保存しないオプションはありますか？" data-numbered-heading><a href="#Q10-2027-年-1-月-15-日以降に初めて提供されるモデルで、MAM-に代わってデータを保存しないオプションはありますか？" class="headerlink" title="Q10. 2027 年 1 月 15 日以降に初めて提供されるモデルで、MAM に代わってデータを保存しないオプションはありますか？"></a><span class="heading-number">2.10</span> Q. 2027 年 1 月 15 日以降に初めて提供されるモデルで、MAM に代わってデータを保存しないオプションはありますか？</h3><p>A. まず、最新の公開ドキュメントで対象モデルのデータ保持・アクセス・安全性監視の方針 (Microsoft’s updated approach) を確認してください。<br>公開情報だけでは要件への適合を判断できない場合や、データ取り扱いに関する個別の相談が必要な場合は、Microsoft のアカウント（<a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/contact">営業</a>）担当チームへお問い合わせください。</p>
+<h2 id="3-参考情報" data-numbered-heading><a href="#3-参考情報" class="headerlink" title="3. 参考情報"></a><span class="heading-number">3.</span> 参考情報</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy">Data, privacy, and security for Foundry Models sold by Azure</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring">Abuse Monitoring</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/limited-access">Limited Access</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy">Data, privacy, and security for Claude models in Microsoft Foundry</a></li>
+</ul>
+<p>※本記事の内容は公開時点の情報に基づきます。日本語版のドキュメントは英語原文からの翻訳が必要で、細かいニュアンスの違いや、更新が遅れている場合がございますので、最新の正確な情報は英語版をご参照ください。</p>
+
+  	</div>
+	  
+	  <div class="article-tags tags">
+      
+        <a href="/ai-blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/ai-blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/ai-blog/tags/%E4%B8%8D%E6%AD%A3%E4%BD%BF%E7%94%A8%E7%9B%A3%E8%A6%96/">不正使用監視</a>
+      
+        <a href="/ai-blog/tags/Modified-Abuse-Monitoring/">Modified Abuse Monitoring</a>
+      
+        <a href="/ai-blog/tags/%E3%83%87%E3%83%BC%E3%82%BF-%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC/">データ プライバシー</a>
+      
+	  </div>
+    
+		
+	
+		<div class="art-item-footer">
+				
+					<span class="art-item-left"><i class="icon icon-chevron-thin-left"></i>prev：<a href="/ai-blog/2026/12/24/prompt-flow-retirement-agent-framework-migration/" rel="prev"  title="プロンプト フローの廃止（2027 年 4 月 20 日）と Microsoft Agent Framework への移行について">
+						プロンプト フローの廃止（2027 年 4 月 20 日）と Microsoft Agent Framework への移行について 
+					</a></span>
+				
+				
+					<span class="art-item-right">next：<a href="/ai-blog/en/2026/12/23/ai-security-weekly-002/" rel="next"  title="Azure AI Security Updates — Issue 2 (December 14–20, 2026)">
+						Azure AI Security Updates — Issue 2 (December 14–20, 2026)
+					</a><i class="icon icon-chevron-thin-right"></i></span>
+				
+		</div>
+	
+	</section>
+	
+</article>
+<script>
+	window.subData = {
+		title: 'Modified Abuse Monitoring（不正使用監視の変更）の適用範囲と、適用状況の確認方法',
+		tools: true
+	}
+</script>
+
+      </div>
+      <aside class='l_side'>
+        
+  <section class='m_widget about'>
+<img class='avatar waves-image' src="https://japan-ai-support-blogs.github.io/ai-blog/favicon/mstile-150x150.png" alt="">
+
+<div class='header'>jpaiblog</div>
+
+<div class='content'>
+<div class='desc'>
+    このサイトはマイクロソフトの Azure Cognitive Services サポート チームによって運営されております。</br></br>
+    Powered by: Azure AI サポート チーム (中神、大貫、鈴木)</br></br>
+    Web master: 望月
+</div>
+</div>
+</section>
+
+  <section class='m_widget links'>
+<div class='header'>Links</div>
+<div class='content'>
+    <ul class="entry">
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/ai-blog/">
+            <div class='name'>Japan Cognitive Service Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/iot-blog/">
+            <div class='name'>Japan IoT Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/ml-blog/">
+            <div class='name'>Japan Machine Learning Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/wdk-blog/">
+            <div class='name'>Japan WDK Support Blog</div>
+        </a></li>
+    
+    </ul>
+</div>
+</section>
+
+  <section class='m_widget categories'>
+<div class='header'>Categories</div>
+<div class='content'>
+    
+    <ul class="entry">
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Azure-OpenAI/"><div class='name'>Azure OpenAI</div><div class='badget'>12</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Cognitive-Services/Bing-Search-API/"><div class='name'>Bing Search API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Cognitive-Services/"><div class='name'>Cognitive Services</div><div class='badget'>13</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Face-API/"><div class='name'>Face API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Azure-OpenAI/Microsoft-Foundry/"><div class='name'>Microsoft Foundry</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/QNA-Maker/"><div class='name'>QNA Maker</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Speech-Service/"><div class='name'>Speech Service</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Speech-Services/"><div class='name'>Speech Services</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/Translator-Text-API/"><div class='name'>Translator Text API</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/ai-blog/categories/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3/"><div class='name'>セキュリティ</div><div class='badget'>1</div></a></li>
+    
+    </ul>
+    
+</div>
+</section>
+
+  
+<div class="m_widget tagcloud">
+    <div class="header">Tags</div>
+    <div class='content'>
+        <a href="/ai-blog/tags/AADSTS650051/" style="font-size: 14px; color: #808080">AADSTS650051</a> <a href="/ai-blog/tags/API/" style="font-size: 14px; color: #808080">API</a> <a href="/ai-blog/tags/Azure/" style="font-size: 14px; color: #808080">Azure</a> <a href="/ai-blog/tags/Azure-AI-Security-Updates/" style="font-size: 14.86px; color: #6e6e6e">Azure AI Security Updates</a> <a href="/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/" style="font-size: 17.43px; color: #373737">Azure AI セキュリティ情報</a> <a href="/ai-blog/tags/Azure-Machine-Learning/" style="font-size: 15.71px; color: #5b5b5b">Azure Machine Learning</a> <a href="/ai-blog/tags/Azure-OpenAI/" style="font-size: 20px; color: #000">Azure OpenAI</a> <a href="/ai-blog/tags/Azure-Policy/" style="font-size: 14.86px; color: #6e6e6e">Azure Policy</a> <a href="/ai-blog/tags/Bing-Search-API/" style="font-size: 14px; color: #808080">Bing Search API</a> <a href="/ai-blog/tags/Cognitive-Services/" style="font-size: 14px; color: #808080">Cognitive Services</a> <a href="/ai-blog/tags/Custom-Translator/" style="font-size: 14.86px; color: #6e6e6e">Custom Translator</a> <a href="/ai-blog/tags/Custom-Vision/" style="font-size: 16.57px; color: #494949">Custom Vision</a> <a href="/ai-blog/tags/Excel-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB/" style="font-size: 14px; color: #808080">Excel ファイル</a> <a href="/ai-blog/tags/Face-API-Recognition-Identify/" style="font-size: 14px; color: #808080">Face API Recognition Identify</a> <a href="/ai-blog/tags/Foundry-Agent-Service/" style="font-size: 14.86px; color: #6e6e6e">Foundry Agent Service</a> <a href="/ai-blog/tags/LUIS/" style="font-size: 14px; color: #808080">LUIS</a> <a href="/ai-blog/tags/Microsoft-Agent-Framework/" style="font-size: 14px; color: #808080">Microsoft Agent Framework</a> <a href="/ai-blog/tags/Microsoft-Defender-for-Cloud/" style="font-size: 14.86px; color: #6e6e6e">Microsoft Defender for Cloud</a> <a href="/ai-blog/tags/Microsoft-Entra-ID/" style="font-size: 14.86px; color: #6e6e6e">Microsoft Entra ID</a> <a href="/ai-blog/tags/Microsoft-Foundry/" style="font-size: 19.14px; color: #121212">Microsoft Foundry</a> <a href="/ai-blog/tags/Modified-Abuse-Monitoring/" style="font-size: 14px; color: #808080">Modified Abuse Monitoring</a> <a href="/ai-blog/tags/QnA-Maker/" style="font-size: 14px; color: #808080">QnA Maker</a> <a href="/ai-blog/tags/QnA-%E3%83%9A%E3%82%A2%E3%81%AE%E8%BF%BD%E5%8A%A0/" style="font-size: 14px; color: #808080">QnA ペアの追加</a> <a href="/ai-blog/tags/Security/" style="font-size: 18.29px; color: #252525">Security</a> <a href="/ai-blog/tags/Speech/" style="font-size: 14px; color: #808080">Speech</a> <a href="/ai-blog/tags/Speech-SDK/" style="font-size: 14.86px; color: #6e6e6e">Speech SDK</a> <a href="/ai-blog/tags/Speech-Service/" style="font-size: 14px; color: #808080">Speech Service</a> <a href="/ai-blog/tags/Speech-Services/" style="font-size: 15.71px; color: #5b5b5b">Speech Services</a> <a href="/ai-blog/tags/Synthesis/" style="font-size: 14px; color: #808080">Synthesis</a> <a href="/ai-blog/tags/Text-to-Speech/" style="font-size: 14px; color: #808080">Text-to-Speech</a> <a href="/ai-blog/tags/Translator-Text-API/" style="font-size: 14.86px; color: #6e6e6e">Translator Text API</a> <a href="/ai-blog/tags/Virtual-Network/" style="font-size: 14px; color: #808080">Virtual Network</a> <a href="/ai-blog/tags/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/" style="font-size: 14.86px; color: #6e6e6e">はじめに</a> <a href="/ai-blog/tags/%E3%83%87%E3%83%BC%E3%82%BF-%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC/" style="font-size: 14px; color: #808080">データ プライバシー</a> <a href="/ai-blog/tags/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF/" style="font-size: 14px; color: #808080">ネットワーク</a> <a href="/ai-blog/tags/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88-%E3%83%95%E3%83%AD%E3%83%BC/" style="font-size: 14px; color: #808080">プロンプト フロー</a> <a href="/ai-blog/tags/%E4%B8%8D%E6%AD%A3%E4%BD%BF%E7%94%A8%E7%9B%A3%E8%A6%96/" style="font-size: 14px; color: #808080">不正使用監視</a> <a href="/ai-blog/tags/%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/" style="font-size: 14px; color: #808080">管理サービス</a> <a href="/ai-blog/tags/%E9%81%8E%E5%8E%BB%E3%83%96%E3%83%AD%E3%82%B0/" style="font-size: 14px; color: #808080">過去ブログ</a>
+    </div>
+</div>
+
+
+
+      </aside>
+      <script>setLoadingBarProgress(60);</script>
+    </div>
+  </div>
+  <footer id="footer" class="clearfix">
+
+	<div class="social-wrapper">
+  	
+      
+        <a href="https://github.com/damochiz" class="social github"
+          target="_blank" rel="external">
+          <span class="icon icon-github"></span>
+        </a>
+      
+        <a href="/ai-blog/atom.xml" class="social rss"
+          target="_blank" rel="external">
+          <span class="icon icon-rss"></span>
+        </a>
+      
+    
+  </div>
+  
+  <div>Theme <a target="_blank" rel="noopener" href='https://github.com/stkevintan/hexo-theme-material-flow' class="codename">MaterialFlow</a>.</div>
+  
+</footer>
+
+
+  <script>setLoadingBarProgress(80);</script>
+  
+
+
+<script src="/ai-blog/js/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.js" integrity="sha384-XbLjzrg2VXJ9e4DTElYj8v75vQtVcSO3C7P9cYnD4HSDQ65tOR6CGDNnkaLKaK44" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/3.3.2/scrollreveal.min.js" integrity="sha384-2V3lU9nRprCnbWaJj3LPxSPdOMVMx8ESFqsyr9nsgBh3WYPwGUuCLMwK3Rt0f21A" crossorigin="anonymous"></script>
+
+<script src="/ai-blog/js/jquery.fitvids.js"></script>
+
+<script>
+	var GOOGLE_CUSTOM_SEARCH_API_KEY = "";
+	var GOOGLE_CUSTOM_SEARCH_ENGINE_ID = "";
+	var ALGOLIA_API_KEY = "";
+	var ALGOLIA_APP_ID = "";
+	var ALGOLIA_INDEX_NAME = "";
+  var AZURE_SERVICE_NAME = "";
+  var AZURE_INDEX_NAME = "";
+  var AZURE_QUERY_KEY = "";
+  var BAIDU_API_ID = "";
+  var SEARCH_SERVICE = "hexo";
+  var ROOT = "/ai-blog/"||"/";
+  if(!ROOT.endsWith('/'))ROOT += '/';
+</script>
+
+<script src="/ai-blog/js/search.js"></script>
+
+
+<script src="/ai-blog/js/app.js"></script>
+
+
+
+  <script>setLoadingBarProgress(100);</script>
+</body>
+</html>

@@ -192,6 +192,35 @@
   </entry>
   
   <entry>
+    <title>Modified Abuse Monitoring（不正使用監視の変更）の適用範囲と、適用状況の確認方法</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/24/modified-abuse-monitoring-status-check/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/24/modified-abuse-monitoring-status-check/</id>
+    <published>2026-12-24T03:00:00.000Z</published>
+    <updated>2026-12-28T00:26:25.036Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポート チームです。&lt;/p&gt;
+&lt;p&gt;この記事では、&lt;a href=&quot;https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring&quot;&gt;Foundry Models sold by Azure の Abuse Monitoring&lt;/a&gt; について、 Modified Abuse Monitoring (MAM) の適用範囲と MAM の適用状況の確認方法を、よくあるご質問をベースにご案内します。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;対象期間&lt;/strong&gt;：本記事は 2026 年 12 月 24 日時点での情報に基づきます。公開ドキュメントが更新された場合は、そちらを優先してください。&lt;/p&gt;
+&lt;/blockquote&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="不正使用監視" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/%E4%B8%8D%E6%AD%A3%E4%BD%BF%E7%94%A8%E7%9B%A3%E8%A6%96/"/>
+    
+    <category term="Modified Abuse Monitoring" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Modified-Abuse-Monitoring/"/>
+    
+    <category term="データ プライバシー" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/%E3%83%87%E3%83%BC%E3%82%BF-%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026)</title>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/"/>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/</id>
@@ -238,35 +267,6 @@
   </entry>
   
   <entry>
-    <title>Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/</id>
-    <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-27T01:49:38.440Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Our &lt;a href=&quot;/blog/en/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;previous guide&lt;/a&gt; covered moving Azure OpenAI &amp;#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.&lt;/p&gt;
-&lt;p&gt;Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. &lt;strong&gt;Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&amp;#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.&lt;/p&gt;
-&lt;/blockquote&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
-    
-    <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
-    
-  </entry>
-  
-  <entry>
     <title>Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く</title>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"/>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/</id>
@@ -292,6 +292,35 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/</id>
+    <published>2026-12-23T00:00:00.000Z</published>
+    <updated>2026-12-27T01:49:38.440Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;Our &lt;a href=&quot;/blog/en/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;previous guide&lt;/a&gt; covered moving Azure OpenAI &amp;#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.&lt;/p&gt;
+&lt;p&gt;Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. &lt;strong&gt;Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&amp;#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.&lt;/p&gt;
+&lt;/blockquote&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure Policy" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-Policy/"/>
     
@@ -346,6 +375,31 @@
   </entry>
   
   <entry>
+    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
+    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
+    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-19T01:55:31.164Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
+&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
+    
+    <category term="Microsoft Entra ID" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Entra-ID/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
     <link href="https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/"/>
     <id>https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
@@ -367,31 +421,6 @@
     <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-    <category term="Microsoft Entra ID" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Entra-ID/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-19T01:55:31.164Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
-&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Security/"/>
     
     <category term="Microsoft Entra ID" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Microsoft-Entra-ID/"/>
     
@@ -503,29 +532,6 @@
     
     
     <category term="Azure OpenAI" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Azure-OpenAI/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Text to Speech の API を Entra ID 認証で呼び出す方法</title>
-    <link href="https://japan-ai-support-blogs.github.io/ai-blog/2025/04/21/speech-how-to-call-API-with-Entra-ID-auth/"/>
-    <id>https://japan-ai-support-blogs.github.io/ai-blog/2025/04/21/speech-how-to-call-API-with-Entra-ID-auth/</id>
-    <published>2025-04-20T15:00:00.000Z</published>
-    <updated>2026-08-05T05:12:45.000Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Speech Service の API、特に Text to Speech の API を Entra ID 認証で呼び出す方法について、Azure VM と curl を使用した場合の具体的な手順例をご紹介します。&lt;/p&gt;</summary>
-    
-    
-    
-    <category term="Speech Service" scheme="https://japan-ai-support-blogs.github.io/ai-blog/categories/Speech-Service/"/>
-    
-    
-    <category term="Speech Service" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Speech-Service/"/>
-    
-    <category term="Text-to-Speech" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Text-to-Speech/"/>
-    
-    <category term="Synthesis" scheme="https://japan-ai-support-blogs.github.io/ai-blog/tags/Synthesis/"/>
     
   </entry>
   
